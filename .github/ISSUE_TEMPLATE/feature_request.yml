@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest a metric, visualization, or other improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem?
+      description: Which workflow or evaluation is currently hard, missing, or unclear?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should syndat do instead? A rough API sketch helps.
+    validations:
+      required: true
