@@ -52,6 +52,6 @@ A new public module also needs an export in `syndat/__init__.py` (including `__a
 
 ## Credits
 
-Citation authorship is recorded in [`CITATION.cff`](https://github.com/SCAI-BIO/syndat/blob/main/CITATION.cff) and in the [Zenodo metadata](https://doi.org/10.5281/zenodo.15791976).
+Authorship and contributions are recorded in [`CITATION.cff`](https://github.com/SCAI-BIO/syndat/blob/main/CITATION.cff) and in the [Zenodo metadata](https://doi.org/10.5281/zenodo.15791976).
 
 Substantial work on a feature or the codebase is credited there. If you want to be included, email tim.adams@scai.fraunhofer.de with your name, affiliation, and ORCID.
