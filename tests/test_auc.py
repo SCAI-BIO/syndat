@@ -51,6 +51,16 @@ class Test(unittest.TestCase):
         self.assertGreaterEqual(auc_score, 0.0)
         self.assertLessEqual(auc_score, 100.0)
 
+    def test_auc_category_missing_from_real_after_dropna(self):
+        # real rows with category C have missing values and are dropped, synthetic still has C
+        rng = np.random.default_rng(0)
+        p = [0.475, 0.475, 0.05]
+        real = pd.DataFrame({'cat': rng.choice(['A', 'B', 'C'], size=300, p=p), 'num': rng.normal(size=300)})
+        real.loc[real['cat'] == 'C', 'num'] = np.nan
+        synthetic = pd.DataFrame({'cat': rng.choice(['A', 'B', 'C'], size=300, p=p), 'num': rng.normal(size=300)})
+        auc_score = syndat.metrics.discriminator_auc(real, synthetic)
+        self.assertLess(auc_score, 0.8)
+
     def test_auc_score_with_missing_values_drop_col(self):
         # Introduce missing values in real data
         self.real_data.iloc[::2, 0] = np.nan  # 50% missing data -> col drop

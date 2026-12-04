@@ -37,14 +37,12 @@ def discriminator_auc(real: pd.DataFrame, synthetic: pd.DataFrame, n_folds: int 
                        f'(threshold is {drop_na_threshold}).')
     real_clean = real_clean.dropna()
     logger.warning(f'Removed {len(real) - len(real_clean)} entries due to missing values.')
-    # assert that both real and synthetic have same columns
-    synthetic_clean = synthetic_filtered[real_clean.columns]
-    # one-hot-encode categorical columns
-    real_clean_encoded = __encode_categorical(real_clean)
-    synthetic_clean_encoded = __encode_categorical(synthetic_clean)
+    # assert that both real and synthetic have same columns and drop incomplete synthetic rows as well
+    synthetic_clean = synthetic_filtered[real_clean.columns].dropna()
+    # one-hot-encode categorical columns on the combined data so that both sides share the same columns
+    x = __encode_categorical(pd.concat([real_clean, synthetic_clean], ignore_index=True))
     # train & test the classifier
-    x = pd.concat([real_clean_encoded, synthetic_clean_encoded])
-    y = np.concatenate((np.zeros(real_clean_encoded.shape[0]), np.ones(synthetic_clean_encoded.shape[0])), axis=None)
+    y = np.concatenate((np.zeros(real_clean.shape[0]), np.ones(synthetic_clean.shape[0])), axis=None)
     rfc = ensemble.RandomForestClassifier()
     skf = StratifiedKFold(n_splits=n_folds)
     # Calculate cross-validated AUC score
