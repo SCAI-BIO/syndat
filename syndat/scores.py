@@ -23,7 +23,7 @@ def discrimination(real: pandas.DataFrame, synthetic: pandas.DataFrame, n_folds=
     :return: Differentiation Complexity Score
     """
     auc_score = syndat.metrics.discriminator_auc(real, synthetic, n_folds=n_folds, drop_na_threshold=drop_na_threshold)
-    return min(0.5, (1 - auc_score)) * 200
+    return float(min(0.5, (1 - auc_score)) * 200)
 
 
 def distribution(real: pd.DataFrame, synthetic: pd.DataFrame, n_unique_threshold=10) -> float:
@@ -40,7 +40,7 @@ def distribution(real: pd.DataFrame, synthetic: pd.DataFrame, n_unique_threshold
     # Initialize a dictionary to store JSD values for each column
     jsd_dict = syndat.metrics.jensen_shannon_distance(real, synthetic, n_unique_threshold=n_unique_threshold)
     jsd_aggregated = np.mean(list(jsd_dict.values()))
-    return int((1 - jsd_aggregated) * 100)
+    return float(int((1 - jsd_aggregated) * 100))
 
 
 def correlation(real: pd.DataFrame, synthetic: pd.DataFrame,
@@ -61,5 +61,5 @@ def correlation(real: pd.DataFrame, synthetic: pd.DataFrame,
     # the norm can exceed 1 in case the correlations are mostly negative for real data, but mostly positive for
     # synthetic data. As this is the worst case scenario, we consider this as having a score of zero
     if norm_quotient > 1:
-        return 0
-    return (1 - max(norm_quotient, 0)) * 100
+        return 0.0
+    return float((1 - max(norm_quotient, 0)) * 100)
