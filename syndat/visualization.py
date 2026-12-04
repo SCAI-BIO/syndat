@@ -179,13 +179,10 @@ def plot_shap_discrimination(
 
     :return: None
     """
-    # Assuming 'real' and 'synthetic' are your datasets and are pandas DataFrames
-    # Add a label column to each dataset
-    real["label"] = 1
-    synthetic["label"] = 0
-
-    # Combine datasets
-    combined_data = pd.concat([real, synthetic])
+    # Add the label on copies (via assign) so the callers' DataFrames
+    # are not mutated: writing "label" in place would leak the column
+    # into the caller's data and corrupt a pre-existing "label" column.
+    combined_data = pd.concat([real.assign(label=1), synthetic.assign(label=0)])
 
     # Separate features and labels
     X = combined_data.drop("label", axis=1)
