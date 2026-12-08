@@ -132,6 +132,30 @@ class Test(TestCase):
         jsd_outlier = syndat.metrics.jensen_shannon_distance(real, synthetic_outlier)['feature1']
         self.assertGreater(jsd_outlier, jsd)
 
+    def test_jsd_constant_real_column(self):
+        # If the real column is exactly constant, 'auto' bins collapse to a
+        # single bin and every value lands in it, so the distance wrongly
+        # came out as 0 no matter how different the synthetic data was.
+        # The real column is a point mass: synthetic values equal to the
+        # constant count as a match, values that differ count as different.
+        real = pd.DataFrame({'feature1': np.full(200, 60.0)})
+        synthetic_values = np.concatenate([np.full(100, 60.0), np.full(100, 70.0)])
+        rng = np.random.default_rng(42)
+        rng.shuffle(synthetic_values)
+        synthetic = pd.DataFrame({'feature1': synthetic_values})
+        result = syndat.metrics.jensen_shannon_distance(real, synthetic)
+        expected = scipy.spatial.distance.jensenshannon([200, 0], [100, 100], base=2)
+        self.assertAlmostEqual(result['feature1'], float(expected))
+        self.assertGreater(result['feature1'], 0)
+
+    def test_jsd_constant_real_column_identical(self):
+        # A synthetic column that matches a constant real column exactly
+        # must still score a distance of 0.
+        real = pd.DataFrame({'feature1': np.full(200, 60.0)})
+        synthetic = pd.DataFrame({'feature1': np.full(200, 60.0)})
+        result = syndat.metrics.jensen_shannon_distance(real, synthetic)
+        self.assertAlmostEqual(result['feature1'], 0.0)
+
     def test_jsd_categorical_equal(self):
         synthetic = pd.DataFrame({
             'feature1': ['A', 'B', 'A', 'B', 'C'],
