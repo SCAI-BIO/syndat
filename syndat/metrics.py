@@ -63,6 +63,8 @@ def jensen_shannon_distance(real: pd.DataFrame, synthetic: pd.DataFrame,
     - For ordinal columns (integer dtype with unique values below a threshold), JSD is computed from binned counts.
     - For numerical columns, histograms with automatically determined bins are used to compute JSD. The bins are
       derived from the real data only, and synthetic values outside the real range count into the nearest edge bin.
+      A constant real column is treated as a point mass: synthetic values equal to it count as a match, the rest
+      as different.
     - If distributions are disjoint, the JSD is set to 1.
 
     :param real: DataFrame containing the real data.
@@ -108,14 +110,27 @@ def jensen_shannon_distance(real: pd.DataFrame, synthetic: pd.DataFrame,
             if real_col.max() < synthetic_col.min() or synthetic_col.max() < real_col.min():
                 jsd_dict[col] = 1
                 continue
-            # bins come from the real data only, so the synthetic data cannot
-            # influence the grid it is measured against
-            bins = np.histogram_bin_edges(real_col, bins='auto')
-            real_binned, _ = np.histogram(real_col, bins=bins)
-            # synthetic values outside the real range are counted into the
-            # nearest edge bin, so that every synthetic value still counts
-            synthetic_clipped = synthetic_col.clip(lower=bins[0], upper=bins[-1])
-            synthetic_binned, _ = np.histogram(synthetic_clipped, bins=bins)
+            # constant real column: 'auto' bins collapse to a single bin,
+            # so every value would land in it and the distance would always
+            # be 0. The real column is a point mass instead: synthetic
+            # values equal to the constant count as a match, values that
+            # differ from it count as different.
+            if real_col.nunique() == 1:
+                constant = real_col.iloc[0]
+                real_binned = np.array([len(real_col), 0])
+                synthetic_binned = np.array([
+                    int((synthetic_col == constant).sum()),
+                    int((synthetic_col != constant).sum()),
+                ])
+            else:
+                # bins come from the real data only, so the synthetic data cannot
+                # influence the grid it is measured against
+                bins = np.histogram_bin_edges(real_col, bins='auto')
+                real_binned, _ = np.histogram(real_col, bins=bins)
+                # synthetic values outside the real range are counted into the
+                # nearest edge bin, so that every synthetic value still counts
+                synthetic_clipped = synthetic_col.clip(lower=bins[0], upper=bins[-1])
+                synthetic_binned, _ = np.histogram(synthetic_clipped, bins=bins)
         # Pad to equal length
         max_len = max(len(real_binned), len(synthetic_binned))
         real_binned = np.pad(real_binned, (0, max_len - len(real_binned)))
