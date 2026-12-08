@@ -1,6 +1,8 @@
 from unittest import TestCase
 
+import numpy as np
 import pandas as pd
+import scipy.spatial.distance
 
 import syndat
 
@@ -95,6 +97,40 @@ class Test(TestCase):
         })
         distribution = syndat.scores.distribution(real, synthetic)
         self.assertTrue(distribution < 100)
+
+    def test_jsd_bins_from_real_data_only(self):
+        # The histogram bins of a numerical column must come from the real
+        # data only. One extreme synthetic value must not stretch the bins,
+        # and synthetic values outside the real range count into the
+        # nearest edge bin.
+        rng = np.random.default_rng(42)
+        real = pd.DataFrame({'feature1': rng.normal(60, 10, 200)})
+        synthetic_values = rng.normal(60, 10, 200)
+        synthetic_values[0] = 500.0
+        synthetic = pd.DataFrame({'feature1': synthetic_values})
+        result = syndat.metrics.jensen_shannon_distance(real, synthetic)
+        real_col = real['feature1']
+        bins = np.histogram_bin_edges(real_col, bins='auto')
+        real_binned, _ = np.histogram(real_col, bins=bins)
+        synthetic_binned, _ = np.histogram(
+            synthetic['feature1'].clip(lower=bins[0], upper=bins[-1]), bins=bins)
+        expected = scipy.spatial.distance.jensenshannon(real_binned, synthetic_binned, base=2)
+        self.assertAlmostEqual(result['feature1'], float(expected))
+
+    def test_jsd_outlier_does_not_improve_score(self):
+        # One extreme synthetic value makes the data worse, so the distance
+        # must grow. With bins built from both sides combined, the outlier
+        # stretched the bins and the distance wrongly went down.
+        rng = np.random.default_rng(42)
+        real = pd.DataFrame({'feature1': rng.normal(60, 10, 200)})
+        synthetic_values = rng.normal(60, 10, 200)
+        synthetic = pd.DataFrame({'feature1': synthetic_values})
+        outlier_values = synthetic_values.copy()
+        outlier_values[0] = 500.0
+        synthetic_outlier = pd.DataFrame({'feature1': outlier_values})
+        jsd = syndat.metrics.jensen_shannon_distance(real, synthetic)['feature1']
+        jsd_outlier = syndat.metrics.jensen_shannon_distance(real, synthetic_outlier)['feature1']
+        self.assertGreater(jsd_outlier, jsd)
 
     def test_jsd_categorical_equal(self):
         synthetic = pd.DataFrame({
