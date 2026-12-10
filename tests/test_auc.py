@@ -3,6 +3,9 @@ import numpy as np
 import syndat
 
 import unittest
+from unittest.mock import patch
+
+from sklearn.model_selection import StratifiedKFold, StratifiedGroupKFold
 
 
 class Test(unittest.TestCase):
@@ -92,3 +95,55 @@ class Test(unittest.TestCase):
                 'feature2': ['X', 'Y', np.nan, np.nan]
             })
             auc_score = syndat.scores.discrimination(real, synthetic)
+
+    def test_auc_score_uses_shuffled_folds(self):
+        captured = {}
+
+        def fake_cross_val_score(estimator, X, y, cv=None, groups=None, scoring=None):
+            captured['cv'] = cv
+            return np.array([0.75])
+
+        with patch('syndat.metrics.cross_val_score', side_effect=fake_cross_val_score):
+            auc_score = syndat.metrics.discriminator_auc(self.real_data, self.synthetic_data)
+        self.assertEqual(auc_score, 0.75)
+        self.assertIsInstance(captured['cv'], StratifiedKFold)
+        self.assertTrue(captured['cv'].shuffle)
+        self.assertEqual(captured['cv'].random_state, 42)
+
+    def test_auc_score_is_deterministic(self):
+        auc_score_1 = syndat.metrics.discriminator_auc(self.real_data, self.synthetic_data)
+        auc_score_2 = syndat.metrics.discriminator_auc(self.real_data, self.synthetic_data)
+        self.assertEqual(auc_score_1, auc_score_2)
+
+    def test_auc_score_with_group_column(self):
+        # Group ids differ between real and synthetic data: they must not be treated as categorical features.
+        real = pd.DataFrame({
+            'feature1': np.arange(20, dtype=float),
+            'SUBJID': [f'S{i // 2}' for i in range(20)],
+        })
+        synthetic = pd.DataFrame({
+            'feature1': np.arange(20, 40, dtype=float),
+            'SUBJID': [f'T{i // 2}' for i in range(20)],
+        })
+        captured = {}
+
+        def fake_cross_val_score(estimator, X, y, cv=None, groups=None, scoring=None):
+            captured.update(cv=cv, X=X, y=y, groups=groups)
+            return np.array([0.5])
+
+        with patch('syndat.metrics.cross_val_score', side_effect=fake_cross_val_score):
+            auc_score = syndat.metrics.discriminator_auc(real, synthetic, n_folds=2, group_col='SUBJID')
+
+        self.assertEqual(auc_score, 0.5)
+        self.assertIsInstance(captured['cv'], StratifiedGroupKFold)
+        self.assertNotIn('SUBJID', captured['X'].columns)
+        self.assertEqual(len(captured['groups']), len(captured['X']))
+        folds = np.full(len(captured['groups']), -1)
+        for fold, (_, test_index) in enumerate(captured['cv'].split(captured['X'], captured['y'], captured['groups'])):
+            folds[test_index] = fold
+        for group in np.unique(captured['groups']):
+            self.assertEqual(len(np.unique(folds[captured['groups'] == group])), 1)
+
+    def test_auc_score_group_column_missing_raises_error(self):
+        with self.assertRaises(ValueError):
+            syndat.metrics.discriminator_auc(self.real_data, self.synthetic_data, group_col='SUBJID')

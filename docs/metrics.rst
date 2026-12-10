@@ -65,7 +65,9 @@ perform better than chance, so the ROC AUC is close to 0.5.
 
 The discrimination score is based on the cross-validated AUC of a Random Forest
 classifier and is normalized to 0-100, with 100 meaning indistinguishable
-datasets. SHAP values from the same classifier can be visualized with
+datasets. Folds are shuffled with a fixed seed. For repeated measures, pass
+``group_col='SUBJID'`` to keep a subject's records in one fold. SHAP values from
+the same classifier can be visualized with
 ``syndat.visualization.plot_shap_discrimination`` to see which features drive
 the distinction.
 

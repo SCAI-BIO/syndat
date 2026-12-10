@@ -7,14 +7,15 @@ from typing import Dict, Literal, List, Optional
 
 import scipy
 from sklearn import ensemble
-from sklearn.model_selection import cross_val_score, StratifiedKFold
+from sklearn.model_selection import cross_val_score, StratifiedKFold, StratifiedGroupKFold
 from sklearn.preprocessing import OneHotEncoder
 
 logger = logging.getLogger(__name__)
 
 
 def discriminator_auc(real: pd.DataFrame, synthetic: pd.DataFrame, n_folds: int = 5,
-                      drop_na_threshold: float = 0.9) -> float:
+                      drop_na_threshold: float = 0.9, random_state: Optional[int] = 42,
+                      group_col: Optional[str] = None) -> float:
     """
     Computes the ROC AUC score of a classifier trained to differentiate between real and synthetic data.
 
@@ -22,10 +23,17 @@ def discriminator_auc(real: pd.DataFrame, synthetic: pd.DataFrame, n_folds: int 
     :param synthetic: The synthetic data.
     :param n_folds: Number of k folds for cross-validation.
     :param drop_na_threshold: Percentage of non-missing values required of any column
+    :param random_state: Random seed for the fold shuffle and the classifier.
+    :param group_col: Optional column with group labels, e.g. ``SUBJID``. Rows sharing a label stay in the same fold.
     :return: AUC ROC Score
     """
+    if group_col is not None:
+        for name, data in (('real', real), ('synthetic', synthetic)):
+            if group_col not in data.columns:
+                raise ValueError(f'group_col "{group_col}" is not a column of the {name} data.')
     # filter out entries that are not inclusive for both datasets
-    real_filtered, synthetic_filtered = __filter_rows_with_common_categories(real, synthetic)
+    real_filtered, synthetic_filtered = __filter_rows_with_common_categories(
+        real, synthetic, exclude_cols=[group_col] if group_col is not None else None)
     # check for missing values in real data
     real_clean = real_filtered.dropna(thresh=int(drop_na_threshold * len(real_filtered)), axis=1)
     n_dropped_columns = real_filtered.shape[1] - real_clean.shape[1]
@@ -39,14 +47,28 @@ def discriminator_auc(real: pd.DataFrame, synthetic: pd.DataFrame, n_folds: int 
     logger.warning(f'Removed {len(real) - len(real_clean)} entries due to missing values.')
     # assert that both real and synthetic have same columns and drop incomplete synthetic rows as well
     synthetic_clean = synthetic_filtered[real_clean.columns].dropna()
+    # keep group labels out of the feature matrix
+    groups = None
+    if group_col is not None:
+        if group_col not in real_clean.columns or group_col not in synthetic_clean.columns:
+            raise ValueError(f'group_col "{group_col}" is not available after dropping missing values.')
+        groups = np.concatenate([
+            real_clean[group_col].astype(str).to_numpy(),
+            synthetic_clean[group_col].astype(str).to_numpy(),
+        ])
+        real_clean = real_clean.drop(columns=group_col)
+        synthetic_clean = synthetic_clean.drop(columns=group_col)
     # one-hot-encode categorical columns on the combined data so that both sides share the same columns
     x = __encode_categorical(pd.concat([real_clean, synthetic_clean], ignore_index=True))
     # train & test the classifier
     y = np.concatenate((np.zeros(real_clean.shape[0]), np.ones(synthetic_clean.shape[0])), axis=None)
-    rfc = ensemble.RandomForestClassifier()
-    skf = StratifiedKFold(n_splits=n_folds)
-    # Calculate cross-validated AUC score
-    auc_score = np.mean(cross_val_score(rfc, x, y, cv=skf, scoring='roc_auc'))
+    rfc = ensemble.RandomForestClassifier(random_state=random_state)
+    if groups is None:
+        cv = StratifiedKFold(n_splits=n_folds, shuffle=True, random_state=random_state)
+        auc_score = np.mean(cross_val_score(rfc, x, y, cv=cv, scoring='roc_auc'))
+    else:
+        cv = StratifiedGroupKFold(n_splits=n_folds, shuffle=True, random_state=random_state)
+        auc_score = np.mean(cross_val_score(rfc, x, y, cv=cv, groups=groups, scoring='roc_auc'))
     return auc_score
 
 
@@ -306,7 +328,8 @@ def __find_invalid_column_combinations(df: pd.DataFrame) -> list[str]:
     return list(columns_to_drop)
 
 
-def __filter_rows_with_common_categories(real: pd.DataFrame, synthetic: pd.DataFrame) -> (pd.DataFrame, pd.DataFrame):
+def __filter_rows_with_common_categories(real: pd.DataFrame, synthetic: pd.DataFrame,
+                                         exclude_cols: Optional[List[str]] = None) -> (pd.DataFrame, pd.DataFrame):
     """
     Filters out rows with categories that are not present in both datasets.
 
@@ -315,6 +338,7 @@ def __filter_rows_with_common_categories(real: pd.DataFrame, synthetic: pd.DataF
 
     :param real: The real data.
     :param synthetic: The synthetic data.
+    :param exclude_cols: Columns that should not be used for filtering, e.g. a group identifier.
     :return: Filtered real and synthetic datasets with only common categories in rows.
     """
     # Identify categorical columns
@@ -322,6 +346,8 @@ def __filter_rows_with_common_categories(real: pd.DataFrame, synthetic: pd.DataF
     synthetic_categorical_cols = synthetic.select_dtypes(include=['object', 'category']).columns
     # Identify common categorical columns
     common_categorical_cols = set(real_categorical_cols) & set(synthetic_categorical_cols)
+    if exclude_cols is not None:
+        common_categorical_cols -= set(exclude_cols)
     # Filter rows with common categories in each column
     for col in common_categorical_cols:
         real_categories = set(real[col].unique())
