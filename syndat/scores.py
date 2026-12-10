@@ -10,7 +10,8 @@ import syndat.metrics
 logger = logging.getLogger(__name__)
 
 
-def discrimination(real: pandas.DataFrame, synthetic: pandas.DataFrame, n_folds=5, drop_na_threshold=0.9) -> float:
+def discrimination(real: pandas.DataFrame, synthetic: pandas.DataFrame, n_folds=5, drop_na_threshold=0.9,
+                   random_state: Optional[int] = 42, group_col: Optional[str] = None) -> float:
     """
     Computes the Discrimination Complexity Score (normalized between 0-100) of a classifier trained to differentiate
     between real and synthetic data. The score is calculated based on the classifier performance of a Random Forest
@@ -20,9 +21,13 @@ def discrimination(real: pandas.DataFrame, synthetic: pandas.DataFrame, n_folds=
     :param synthetic: The synthetic data
     :param n_folds: Number of k folds for cross-validation.
     :param drop_na_threshold: Percentage of non-missing values required of any column
+    :param random_state: Random seed for the fold shuffle and the classifier.
+    :param group_col: Optional column with group labels, e.g. ``SUBJID``, to keep rows of a subject in one fold.
     :return: Differentiation Complexity Score
     """
-    auc_score = syndat.metrics.discriminator_auc(real, synthetic, n_folds=n_folds, drop_na_threshold=drop_na_threshold)
+    auc_score = syndat.metrics.discriminator_auc(real, synthetic, n_folds=n_folds,
+                                                 drop_na_threshold=drop_na_threshold,
+                                                 random_state=random_state, group_col=group_col)
     return float(min(0.5, (1 - auc_score)) * 200)
 
 
