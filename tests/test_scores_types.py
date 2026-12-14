@@ -54,5 +54,22 @@ class TestScoreReturnTypes(unittest.TestCase):
             self.assertIs(type(value), float)
 
 
+class TestMetricReturnTypes(unittest.TestCase):
+    """The same contract as issue #166, for the scalar metrics the scores wrap."""
+
+    def setUp(self):
+        rng = np.random.default_rng(42)
+        self.real = pd.DataFrame({"a": rng.normal(size=50), "b": rng.normal(size=50)})
+        self.synthetic = pd.DataFrame({"a": rng.normal(size=50), "b": rng.normal(size=50)})
+
+    def test_discriminator_auc_returns_float(self):
+        result = syndat.metrics.discriminator_auc(self.real, self.synthetic)
+        self.assertIs(type(result), float)
+
+    def test_normalized_correlation_difference_returns_float(self):
+        result = syndat.metrics.normalized_correlation_difference(self.real, self.synthetic)
+        self.assertIs(type(result), float)
+
+
 if __name__ == "__main__":
     unittest.main()

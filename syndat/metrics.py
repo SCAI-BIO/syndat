@@ -69,7 +69,7 @@ def discriminator_auc(real: pd.DataFrame, synthetic: pd.DataFrame, n_folds: int 
     else:
         cv = StratifiedGroupKFold(n_splits=n_folds, shuffle=True, random_state=random_state)
         auc_score = np.mean(cross_val_score(rfc, x, y, cv=cv, groups=groups, scoring='roc_auc'))
-    return auc_score
+    return float(auc_score)
 
 
 def jensen_shannon_distance(real: pd.DataFrame, synthetic: pd.DataFrame,
@@ -211,7 +211,7 @@ def normalized_correlation_difference(real: pd.DataFrame, synthetic: pd.DataFram
     # check if both datatsets contain more than one column after filtering
     if real_filtered.shape[1] <= 1 or synthetic_filtered.shape[1] <= 1:
         logger.warning("Not enough columns left for correlation computation after filtering. Returning nan.")
-        return np.nan
+        return float("nan")
     # Encode categorical columns
     real_encoded = __encode_categorical(real_filtered)
     synthetic_encoded = __encode_categorical(synthetic_filtered)
@@ -241,7 +241,7 @@ def normalized_correlation_difference(real: pd.DataFrame, synthetic: pd.DataFram
     norm_diff = np.linalg.norm(corr_diff)
     norm_real = np.linalg.norm(corr_real)
     norm_quotient = norm_diff / norm_real
-    return norm_quotient
+    return float(norm_quotient)
 
 
 def __handle_categorical_columns(
