@@ -1,0 +1,501 @@
+age,sex,cp,trestbps,chol,fbs,restecg,thalach,exang,oldpeak,slope,ca,thal,num
+58,female,non-anginal pain,150,176,<=120 mg/dl,normal,149,no,0.0,upsloping,0,normal,severe
+59,female,non-anginal pain,120,294,<=120 mg/dl,LV hypertrophy,138,yes,0.8,flat,0,reversible defect,none
+59,male,typical angina,128,211,<=120 mg/dl,normal,178,no,0.0,upsloping,0,reversible defect,none
+48,male,atypical angina,130,277,<=120 mg/dl,normal,162,no,1.4,flat,0,normal,moderate
+53,male,asymptomatic,140,172,<=120 mg/dl,normal,158,yes,2.2,flat,0,reversible defect,none
+42,female,asymptomatic,130,252,<=120 mg/dl,LV hypertrophy,163,yes,0.0,upsloping,0,normal,none
+42,male,asymptomatic,124,253,<=120 mg/dl,normal,160,no,0.2,flat,0,normal,mild
+59,female,asymptomatic,159,243,<=120 mg/dl,LV hypertrophy,144,no,0.6,upsloping,0,normal,none
+49,female,atypical angina,120,256,<=120 mg/dl,normal,157,no,0.2,upsloping,1,reversible defect,none
+67,female,asymptomatic,120,244,<=120 mg/dl,normal,126,no,0.0,upsloping,2,reversible defect,very severe
+59,female,asymptomatic,135,226,<=120 mg/dl,LV hypertrophy,130,yes,1.6,flat,0,normal,none
+55,male,atypical angina,145,211,<=120 mg/dl,LV hypertrophy,132,yes,1.0,upsloping,0,reversible defect,none
+54,male,asymptomatic,137,226,<=120 mg/dl,LV hypertrophy,153,yes,1.4,flat,0,reversible defect,none
+51,male,non-anginal pain,158,244,<=120 mg/dl,LV hypertrophy,182,yes,0.6,flat,2,normal,moderate
+61,male,atypical angina,130,268,>120 mg/dl,LV hypertrophy,160,no,0.0,flat,0,normal,none
+63,female,atypical angina,128,243,<=120 mg/dl,normal,170,no,0.0,upsloping,0,normal,mild
+57,male,typical angina,173,204,<=120 mg/dl,LV hypertrophy,156,no,3.0,downsloping,0,fixed defect,none
+44,male,asymptomatic,122,171,<=120 mg/dl,normal,126,no,3.4,upsloping,0,normal,none
+69,female,asymptomatic,152,298,<=120 mg/dl,LV hypertrophy,105,no,1.5,flat,0,reversible defect,none
+57,male,atypical angina,130,210,<=120 mg/dl,LV hypertrophy,182,yes,0.8,flat,0,reversible defect,none
+59,female,non-anginal pain,140,209,<=120 mg/dl,normal,158,no,0.3,flat,0,reversible defect,mild
+53,male,atypical angina,123,168,<=120 mg/dl,normal,117,yes,1.0,flat,0,normal,severe
+60,male,non-anginal pain,140,320,<=120 mg/dl,normal,148,no,0.2,upsloping,0,reversible defect,moderate
+65,male,typical angina,150,180,<=120 mg/dl,LV hypertrophy,140,yes,2.8,downsloping,0,normal,mild
+48,male,non-anginal pain,140,144,<=120 mg/dl,normal,170,yes,0.0,upsloping,0,fixed defect,severe
+58,male,asymptomatic,145,303,<=120 mg/dl,LV hypertrophy,152,no,0.8,flat,1,reversible defect,mild
+54,male,asymptomatic,118,239,<=120 mg/dl,LV hypertrophy,170,yes,1.5,upsloping,3,reversible defect,mild
+68,female,atypical angina,166,198,<=120 mg/dl,LV hypertrophy,115,yes,2.8,flat,0,fixed defect,none
+51,male,non-anginal pain,130,269,<=120 mg/dl,normal,148,no,1.1,upsloping,0,reversible defect,none
+54,male,asymptomatic,110,177,<=120 mg/dl,LV hypertrophy,152,no,1.0,upsloping,2,reversible defect,severe
+57,female,asymptomatic,110,206,<=120 mg/dl,normal,175,no,0.0,flat,0,normal,mild
+63,female,asymptomatic,120,223,<=120 mg/dl,LV hypertrophy,145,no,2.6,flat,0,reversible defect,none
+65,male,asymptomatic,140,356,>120 mg/dl,LV hypertrophy,146,yes,0.2,upsloping,1,reversible defect,mild
+41,female,asymptomatic,118,232,>120 mg/dl,normal,144,yes,0.0,flat,0,normal,none
+64,female,atypical angina,194,288,>120 mg/dl,LV hypertrophy,160,no,0.8,flat,1,normal,none
+64,male,asymptomatic,140,239,>120 mg/dl,LV hypertrophy,129,no,0.0,upsloping,2,normal,mild
+31,male,typical angina,126,197,<=120 mg/dl,LV hypertrophy,182,no,0.0,upsloping,0,normal,none
+63,male,asymptomatic,120,305,<=120 mg/dl,normal,123,yes,1.8,flat,3,reversible defect,mild
+51,male,asymptomatic,138,220,<=120 mg/dl,LV hypertrophy,125,no,0.2,flat,1,normal,none
+57,female,non-anginal pain,140,270,<=120 mg/dl,normal,186,no,0.0,upsloping,0,fixed defect,mild
+55,male,atypical angina,120,282,<=120 mg/dl,LV hypertrophy,140,yes,1.2,flat,0,reversible defect,moderate
+57,female,non-anginal pain,159,244,<=120 mg/dl,LV hypertrophy,139,no,0.0,upsloping,2,fixed defect,none
+58,male,asymptomatic,132,329,<=120 mg/dl,LV hypertrophy,130,yes,2.8,flat,0,reversible defect,moderate
+66,female,asymptomatic,145,305,<=120 mg/dl,LV hypertrophy,150,no,1.2,flat,2,normal,mild
+62,male,asymptomatic,160,234,<=120 mg/dl,ST-T abnormality,125,yes,1.1,flat,2,normal,mild
+68,male,asymptomatic,109,218,<=120 mg/dl,LV hypertrophy,97,yes,2.9,downsloping,3,reversible defect,none
+52,male,non-anginal pain,106,237,<=120 mg/dl,normal,156,yes,0.0,upsloping,0,normal,none
+65,male,asymptomatic,134,221,<=120 mg/dl,LV hypertrophy,90,no,2.6,flat,0,reversible defect,none
+47,female,non-anginal pain,132,407,<=120 mg/dl,normal,165,no,1.2,upsloping,0,normal,moderate
+62,male,asymptomatic,126,254,<=120 mg/dl,normal,90,no,1.0,downsloping,0,normal,moderate
+65,male,asymptomatic,132,310,<=120 mg/dl,LV hypertrophy,148,no,1.8,flat,2,normal,none
+54,female,asymptomatic,140,242,<=120 mg/dl,LV hypertrophy,168,no,0.0,upsloping,1,normal,none
+43,female,non-anginal pain,128,266,<=120 mg/dl,normal,170,no,1.2,flat,0,reversible defect,severe
+44,female,atypical angina,140,342,<=120 mg/dl,LV hypertrophy,152,no,0.2,flat,2,reversible defect,severe
+45,male,non-anginal pain,132,289,<=120 mg/dl,normal,174,no,0.0,upsloping,0,normal,severe
+69,male,atypical angina,170,254,<=120 mg/dl,LV hypertrophy,144,no,0.0,upsloping,1,reversible defect,none
+56,male,atypical angina,128,197,<=120 mg/dl,LV hypertrophy,121,yes,2.0,downsloping,0,reversible defect,severe
+64,male,asymptomatic,120,267,<=120 mg/dl,normal,160,no,0.0,upsloping,1,normal,moderate
+58,female,asymptomatic,136,234,<=120 mg/dl,normal,120,no,3.4,downsloping,0,fixed defect,none
+56,male,non-anginal pain,100,245,>120 mg/dl,LV hypertrophy,150,no,0.0,upsloping,2,reversible defect,none
+70,male,typical angina,140,260,<=120 mg/dl,normal,162,no,1.5,flat,0,reversible defect,none
+58,male,atypical angina,140,169,<=120 mg/dl,LV hypertrophy,114,no,1.6,flat,1,normal,none
+49,male,atypical angina,112,267,<=120 mg/dl,LV hypertrophy,114,no,1.0,flat,0,normal,severe
+43,female,asymptomatic,130,309,<=120 mg/dl,LV hypertrophy,121,no,0.5,flat,0,normal,severe
+48,female,non-anginal pain,108,253,<=120 mg/dl,normal,182,no,1.8,flat,0,normal,moderate
+46,male,non-anginal pain,120,274,<=120 mg/dl,normal,171,yes,0.0,upsloping,0,normal,mild
+54,male,asymptomatic,135,220,<=120 mg/dl,LV hypertrophy,160,yes,3.6,flat,2,normal,none
+63,male,atypical angina,150,271,>120 mg/dl,LV hypertrophy,137,yes,0.0,upsloping,0,fixed defect,none
+59,female,asymptomatic,160,241,>120 mg/dl,LV hypertrophy,156,yes,1.2,flat,0,normal,mild
+53,female,non-anginal pain,130,230,<=120 mg/dl,normal,171,no,0.0,upsloping,0,fixed defect,none
+59,female,atypical angina,146,282,<=120 mg/dl,LV hypertrophy,160,no,0.0,upsloping,2,reversible defect,severe
+54,male,non-anginal pain,130,243,<=120 mg/dl,LV hypertrophy,143,no,1.6,flat,1,reversible defect,none
+62,male,asymptomatic,160,234,<=120 mg/dl,LV hypertrophy,111,yes,1.8,flat,2,reversible defect,none
+59,male,asymptomatic,124,163,<=120 mg/dl,normal,152,yes,1.3,flat,1,normal,none
+64,female,non-anginal pain,150,212,>120 mg/dl,normal,152,no,0.0,flat,1,normal,none
+42,male,atypical angina,176,188,>120 mg/dl,normal,172,no,1.2,flat,1,normal,severe
+48,male,asymptomatic,132,315,<=120 mg/dl,LV hypertrophy,128,yes,0.0,flat,0,reversible defect,very severe
+49,male,atypical angina,125,244,<=120 mg/dl,normal,150,no,0.0,upsloping,0,normal,none
+62,male,asymptomatic,158,338,<=120 mg/dl,normal,168,yes,1.6,upsloping,2,normal,none
+41,female,non-anginal pain,140,309,<=120 mg/dl,LV hypertrophy,170,no,0.4,upsloping,0,normal,mild
+59,male,asymptomatic,129,239,<=120 mg/dl,normal,142,no,0.0,upsloping,0,normal,none
+54,male,atypical angina,130,229,<=120 mg/dl,normal,99,no,0.8,flat,1,reversible defect,none
+64,male,atypical angina,150,262,<=120 mg/dl,normal,146,no,3.5,downsloping,0,normal,none
+53,female,asymptomatic,118,412,>120 mg/dl,LV hypertrophy,146,no,0.0,upsloping,0,normal,mild
+46,male,non-anginal pain,132,183,<=120 mg/dl,LV hypertrophy,170,no,0.0,upsloping,0,normal,none
+67,male,asymptomatic,150,357,>120 mg/dl,LV hypertrophy,112,yes,1.0,flat,1,reversible defect,none
+48,female,asymptomatic,112,368,<=120 mg/dl,normal,148,no,0.0,downsloping,0,fixed defect,mild
+42,male,atypical angina,145,246,<=120 mg/dl,LV hypertrophy,171,yes,0.0,upsloping,1,normal,mild
+43,male,non-anginal pain,112,229,<=120 mg/dl,normal,185,no,0.0,upsloping,0,reversible defect,none
+51,female,asymptomatic,108,298,>120 mg/dl,LV hypertrophy,162,no,0.0,upsloping,0,reversible defect,none
+64,male,non-anginal pain,130,243,<=120 mg/dl,LV hypertrophy,160,no,1.5,upsloping,3,normal,none
+48,male,asymptomatic,158,264,<=120 mg/dl,normal,108,no,2.6,flat,1,normal,none
+70,male,atypical angina,130,234,<=120 mg/dl,normal,150,no,0.0,flat,0,normal,mild
+60,male,asymptomatic,100,196,<=120 mg/dl,LV hypertrophy,126,no,1.8,flat,2,reversible defect,very severe
+54,male,asymptomatic,150,213,<=120 mg/dl,LV hypertrophy,108,yes,3.5,flat,0,reversible defect,none
+38,female,non-anginal pain,128,250,>120 mg/dl,normal,182,yes,0.0,flat,0,normal,none
+44,male,atypical angina,112,254,<=120 mg/dl,LV hypertrophy,170,no,0.6,upsloping,1,normal,moderate
+51,male,asymptomatic,140,177,<=120 mg/dl,LV hypertrophy,161,no,2.1,upsloping,2,normal,severe
+59,female,atypical angina,140,289,<=120 mg/dl,normal,177,yes,0.0,upsloping,0,fixed defect,none
+66,female,atypical angina,120,226,>120 mg/dl,LV hypertrophy,152,no,2.7,flat,1,normal,moderate
+65,male,asymptomatic,128,229,<=120 mg/dl,normal,152,no,1.4,flat,3,normal,severe
+67,female,typical angina,160,308,<=120 mg/dl,LV hypertrophy,153,no,3.0,flat,0,reversible defect,severe
+61,male,asymptomatic,120,204,<=120 mg/dl,normal,140,no,0.0,upsloping,1,normal,none
+41,male,asymptomatic,128,336,>120 mg/dl,LV hypertrophy,154,no,1.4,flat,0,reversible defect,none
+71,male,typical angina,150,308,<=120 mg/dl,LV hypertrophy,152,no,1.4,flat,0,normal,mild
+57,male,asymptomatic,100,217,<=120 mg/dl,normal,111,no,3.4,flat,2,reversible defect,none
+62,female,non-anginal pain,112,263,<=120 mg/dl,LV hypertrophy,151,no,0.0,upsloping,0,normal,mild
+61,female,asymptomatic,124,325,<=120 mg/dl,LV hypertrophy,156,no,0.0,upsloping,1,normal,none
+63,female,asymptomatic,138,239,>120 mg/dl,LV hypertrophy,93,no,0.0,upsloping,0,normal,none
+65,male,asymptomatic,144,298,<=120 mg/dl,normal,99,yes,1.2,upsloping,0,normal,severe
+53,male,atypical angina,128,303,<=120 mg/dl,LV hypertrophy,140,yes,1.8,downsloping,0,normal,none
+41,female,asymptomatic,136,282,<=120 mg/dl,LV hypertrophy,165,no,0.0,flat,0,normal,none
+62,female,atypical angina,130,277,<=120 mg/dl,LV hypertrophy,116,no,2.8,downsloping,1,reversible defect,none
+60,female,asymptomatic,110,150,<=120 mg/dl,LV hypertrophy,130,no,0.0,upsloping,0,normal,none
+58,male,typical angina,118,231,>120 mg/dl,normal,125,no,2.8,flat,1,normal,none
+58,male,atypical angina,130,217,<=120 mg/dl,normal,108,yes,0.5,upsloping,0,reversible defect,none
+57,male,asymptomatic,160,269,<=120 mg/dl,LV hypertrophy,113,yes,2.0,flat,3,normal,severe
+56,male,asymptomatic,138,156,<=120 mg/dl,LV hypertrophy,142,no,2.8,flat,0,normal,severe
+60,male,asymptomatic,110,263,<=120 mg/dl,normal,148,yes,0.0,upsloping,2,reversible defect,moderate
+58,male,atypical angina,120,235,<=120 mg/dl,normal,160,no,0.0,upsloping,0,normal,moderate
+41,female,asymptomatic,141,214,<=120 mg/dl,LV hypertrophy,169,no,1.4,flat,0,fixed defect,none
+42,male,asymptomatic,171,174,<=120 mg/dl,LV hypertrophy,152,yes,0.0,upsloping,2,normal,none
+64,male,asymptomatic,102,275,<=120 mg/dl,LV hypertrophy,140,no,0.0,upsloping,0,reversible defect,mild
+48,male,non-anginal pain,130,184,<=120 mg/dl,normal,162,no,0.7,flat,0,normal,none
+41,male,asymptomatic,125,218,>120 mg/dl,normal,131,yes,0.0,flat,0,normal,none
+46,female,asymptomatic,120,298,<=120 mg/dl,normal,190,no,0.0,upsloping,0,normal,mild
+44,male,asymptomatic,140,204,>120 mg/dl,LV hypertrophy,157,no,2.8,flat,1,normal,none
+43,male,non-anginal pain,128,129,<=120 mg/dl,normal,179,no,0.0,upsloping,0,fixed defect,none
+58,male,asymptomatic,125,236,<=120 mg/dl,LV hypertrophy,125,yes,1.8,flat,0,normal,mild
+59,male,atypical angina,150,174,<=120 mg/dl,normal,147,no,0.6,upsloping,1,reversible defect,none
+35,male,non-anginal pain,130,184,<=120 mg/dl,normal,194,no,0.0,upsloping,0,normal,none
+60,male,atypical angina,130,320,<=120 mg/dl,LV hypertrophy,150,yes,0.0,flat,0,normal,mild
+52,male,asymptomatic,130,226,<=120 mg/dl,normal,135,no,2.6,flat,0,reversible defect,mild
+67,male,atypical angina,140,236,<=120 mg/dl,LV hypertrophy,143,yes,0.8,flat,0,normal,mild
+62,male,non-anginal pain,110,256,>120 mg/dl,LV hypertrophy,152,no,0.6,flat,1,fixed defect,none
+64,female,asymptomatic,105,239,<=120 mg/dl,LV hypertrophy,143,no,0.0,flat,2,normal,none
+60,female,atypical angina,136,234,<=120 mg/dl,LV hypertrophy,159,no,0.0,upsloping,0,normal,none
+52,female,asymptomatic,145,178,<=120 mg/dl,normal,122,no,0.0,upsloping,1,fixed defect,none
+45,male,asymptomatic,151,235,<=120 mg/dl,LV hypertrophy,132,no,1.5,flat,0,normal,mild
+46,female,asymptomatic,165,258,<=120 mg/dl,LV hypertrophy,144,yes,0.0,upsloping,0,normal,moderate
+57,female,asymptomatic,128,214,<=120 mg/dl,normal,147,no,1.6,flat,0,normal,very severe
+42,male,asymptomatic,125,309,<=120 mg/dl,ST-T abnormality,143,yes,0.6,flat,0,reversible defect,moderate
+46,female,non-anginal pain,138,257,<=120 mg/dl,normal,171,no,0.0,flat,2,normal,none
+59,male,asymptomatic,150,250,<=120 mg/dl,normal,154,no,3.3,flat,1,reversible defect,none
+55,female,non-anginal pain,140,247,<=120 mg/dl,normal,158,no,0.0,upsloping,0,normal,mild
+66,female,non-anginal pain,130,260,<=120 mg/dl,LV hypertrophy,163,no,0.6,upsloping,2,reversible defect,none
+41,female,non-anginal pain,131,242,<=120 mg/dl,normal,148,yes,5.2,flat,0,normal,mild
+49,female,asymptomatic,160,271,<=120 mg/dl,LV hypertrophy,151,yes,1.2,upsloping,0,normal,mild
+37,male,atypical angina,105,220,<=120 mg/dl,LV hypertrophy,152,no,1.0,flat,0,reversible defect,severe
+54,male,asymptomatic,138,259,<=120 mg/dl,normal,165,no,1.4,upsloping,0,fixed defect,severe
+58,female,asymptomatic,144,250,<=120 mg/dl,normal,125,no,1.2,flat,1,reversible defect,none
+59,male,atypical angina,134,260,<=120 mg/dl,normal,151,no,0.8,flat,1,reversible defect,none
+59,male,atypical angina,180,232,<=120 mg/dl,LV hypertrophy,142,yes,3.0,flat,3,reversible defect,none
+76,male,asymptomatic,130,221,>120 mg/dl,LV hypertrophy,115,no,2.7,downsloping,1,reversible defect,none
+58,female,non-anginal pain,120,223,<=120 mg/dl,normal,164,no,1.8,upsloping,0,normal,moderate
+45,female,asymptomatic,110,254,<=120 mg/dl,normal,168,no,0.0,upsloping,0,fixed defect,mild
+39,male,atypical angina,117,325,<=120 mg/dl,normal,152,no,0.2,upsloping,0,normal,none
+54,female,asymptomatic,127,253,<=120 mg/dl,normal,147,no,1.1,upsloping,0,reversible defect,severe
+66,male,asymptomatic,134,244,<=120 mg/dl,LV hypertrophy,96,yes,1.4,flat,1,normal,none
+57,male,typical angina,138,256,<=120 mg/dl,LV hypertrophy,185,no,0.0,upsloping,0,normal,moderate
+66,female,asymptomatic,150,299,<=120 mg/dl,LV hypertrophy,113,yes,3.6,downsloping,1,reversible defect,mild
+64,female,atypical angina,140,318,<=120 mg/dl,LV hypertrophy,128,no,1.2,flat,2,reversible defect,none
+39,male,non-anginal pain,108,253,<=120 mg/dl,normal,105,no,3.6,downsloping,0,reversible defect,none
+65,male,non-anginal pain,140,287,>120 mg/dl,normal,108,yes,3.6,flat,1,reversible defect,severe
+75,female,asymptomatic,138,249,<=120 mg/dl,LV hypertrophy,109,yes,1.4,upsloping,2,reversible defect,none
+62,male,non-anginal pain,137,268,<=120 mg/dl,LV hypertrophy,161,yes,0.8,upsloping,2,reversible defect,none
+35,male,asymptomatic,140,239,<=120 mg/dl,LV hypertrophy,126,yes,1.4,flat,0,reversible defect,severe
+64,male,non-anginal pain,131,161,<=120 mg/dl,normal,124,no,0.5,upsloping,1,reversible defect,none
+55,male,asymptomatic,100,241,<=120 mg/dl,normal,172,yes,0.0,upsloping,1,reversible defect,severe
+65,female,asymptomatic,150,212,<=120 mg/dl,LV hypertrophy,166,no,0.0,upsloping,0,normal,none
+53,male,asymptomatic,120,269,<=120 mg/dl,LV hypertrophy,158,yes,1.0,downsloping,1,normal,none
+45,female,asymptomatic,123,214,<=120 mg/dl,LV hypertrophy,174,no,0.0,flat,0,normal,none
+35,male,asymptomatic,145,169,<=120 mg/dl,normal,186,no,0.0,upsloping,0,fixed defect,moderate
+67,female,atypical angina,160,410,<=120 mg/dl,LV hypertrophy,174,no,1.5,flat,1,normal,moderate
+44,male,non-anginal pain,125,231,<=120 mg/dl,LV hypertrophy,177,no,3.8,flat,0,reversible defect,severe
+50,male,non-anginal pain,118,217,<=120 mg/dl,normal,149,no,0.0,upsloping,0,normal,mild
+47,female,asymptomatic,150,283,<=120 mg/dl,LV hypertrophy,152,yes,1.6,flat,0,fixed defect,none
+62,male,typical angina,120,250,<=120 mg/dl,LV hypertrophy,154,no,1.6,upsloping,0,reversible defect,moderate
+62,female,non-anginal pain,180,256,<=120 mg/dl,LV hypertrophy,174,no,1.1,upsloping,0,reversible defect,none
+67,male,non-anginal pain,130,222,>120 mg/dl,normal,158,no,0.0,upsloping,3,reversible defect,mild
+54,male,asymptomatic,105,313,<=120 mg/dl,LV hypertrophy,143,yes,0.3,upsloping,2,reversible defect,none
+54,male,asymptomatic,107,257,<=120 mg/dl,normal,155,no,1.4,flat,0,normal,very severe
+39,male,asymptomatic,120,211,<=120 mg/dl,normal,150,no,1.4,upsloping,2,reversible defect,none
+66,male,non-anginal pain,120,243,<=120 mg/dl,LV hypertrophy,152,yes,2.4,upsloping,2,reversible defect,none
+46,female,non-anginal pain,151,203,>120 mg/dl,normal,173,no,1.6,flat,1,normal,severe
+45,male,non-anginal pain,138,163,<=120 mg/dl,normal,163,no,1.8,flat,2,normal,none
+65,female,asymptomatic,130,306,<=120 mg/dl,LV hypertrophy,154,no,0.2,flat,0,normal,none
+46,male,asymptomatic,115,302,<=120 mg/dl,LV hypertrophy,151,yes,3.2,flat,1,reversible defect,mild
+55,male,non-anginal pain,152,230,<=120 mg/dl,normal,150,no,1.0,flat,0,reversible defect,none
+68,female,atypical angina,193,224,<=120 mg/dl,normal,120,no,1.2,flat,0,normal,none
+44,female,asymptomatic,108,213,<=120 mg/dl,ST-T abnormality,154,no,0.0,upsloping,1,normal,none
+53,male,typical angina,140,167,<=120 mg/dl,normal,159,no,0.0,flat,0,fixed defect,none
+66,female,asymptomatic,120,266,<=120 mg/dl,normal,154,no,0.6,upsloping,0,reversible defect,mild
+62,male,atypical angina,130,258,<=120 mg/dl,normal,142,no,2.2,flat,0,normal,none
+57,male,non-anginal pain,115,241,>120 mg/dl,LV hypertrophy,160,no,0.0,flat,0,reversible defect,mild
+43,female,typical angina,120,233,<=120 mg/dl,LV hypertrophy,169,yes,2.2,flat,0,normal,mild
+64,male,non-anginal pain,129,231,<=120 mg/dl,normal,138,no,1.0,upsloping,0,reversible defect,none
+62,male,asymptomatic,110,213,<=120 mg/dl,LV hypertrophy,116,no,3.4,flat,3,reversible defect,severe
+53,male,asymptomatic,180,284,<=120 mg/dl,normal,132,yes,1.1,flat,2,reversible defect,none
+56,male,asymptomatic,120,318,<=120 mg/dl,LV hypertrophy,140,yes,2.0,flat,1,reversible defect,moderate
+53,male,non-anginal pain,113,196,<=120 mg/dl,normal,112,no,0.0,flat,0,normal,moderate
+56,female,asymptomatic,140,298,<=120 mg/dl,LV hypertrophy,152,yes,0.0,upsloping,0,reversible defect,very severe
+40,male,asymptomatic,138,263,<=120 mg/dl,normal,159,yes,1.4,upsloping,0,reversible defect,none
+60,male,asymptomatic,118,213,<=120 mg/dl,normal,160,no,2.4,upsloping,1,normal,severe
+55,male,asymptomatic,118,178,<=120 mg/dl,LV hypertrophy,193,no,0.0,upsloping,2,normal,none
+39,female,asymptomatic,100,232,<=120 mg/dl,LV hypertrophy,152,no,0.6,upsloping,0,reversible defect,severe
+56,male,non-anginal pain,130,222,<=120 mg/dl,LV hypertrophy,162,no,0.0,flat,0,reversible defect,none
+45,male,asymptomatic,108,273,<=120 mg/dl,LV hypertrophy,157,yes,0.7,flat,1,normal,very severe
+56,female,non-anginal pain,173,354,>120 mg/dl,LV hypertrophy,175,no,0.4,flat,0,normal,severe
+62,male,asymptomatic,128,218,<=120 mg/dl,normal,157,no,0.0,upsloping,2,normal,mild
+68,male,asymptomatic,130,240,<=120 mg/dl,normal,143,yes,3.0,downsloping,2,reversible defect,mild
+35,female,non-anginal pain,122,237,>120 mg/dl,LV hypertrophy,173,no,0.0,upsloping,0,reversible defect,moderate
+70,male,non-anginal pain,140,256,<=120 mg/dl,LV hypertrophy,145,no,0.8,flat,3,normal,severe
+54,male,asymptomatic,120,250,>120 mg/dl,normal,171,yes,2.5,flat,3,normal,none
+42,male,non-anginal pain,120,269,<=120 mg/dl,normal,132,no,0.5,flat,1,normal,none
+72,female,asymptomatic,140,321,<=120 mg/dl,LV hypertrophy,151,no,0.0,flat,3,normal,mild
+54,male,non-anginal pain,110,199,<=120 mg/dl,normal,165,no,0.2,upsloping,1,normal,none
+45,male,non-anginal pain,125,197,<=120 mg/dl,normal,160,no,1.2,upsloping,1,reversible defect,moderate
+45,male,asymptomatic,110,212,<=120 mg/dl,LV hypertrophy,150,yes,1.0,upsloping,0,normal,none
+58,male,typical angina,120,270,<=120 mg/dl,LV hypertrophy,173,no,0.0,upsloping,0,normal,none
+51,female,atypical angina,120,223,<=120 mg/dl,LV hypertrophy,141,no,2.0,upsloping,0,reversible defect,none
+69,female,non-anginal pain,130,404,<=120 mg/dl,LV hypertrophy,132,no,2.7,flat,1,reversible defect,none
+42,female,atypical angina,145,324,<=120 mg/dl,normal,179,no,0.0,flat,0,normal,none
+61,male,atypical angina,140,244,<=120 mg/dl,LV hypertrophy,155,yes,0.2,upsloping,0,normal,mild
+66,male,non-anginal pain,180,244,>120 mg/dl,LV hypertrophy,150,no,1.8,upsloping,2,reversible defect,none
+58,female,non-anginal pain,130,223,<=120 mg/dl,normal,150,no,0.0,upsloping,0,normal,none
+48,male,asymptomatic,120,198,<=120 mg/dl,normal,163,yes,0.6,upsloping,0,reversible defect,none
+60,male,asymptomatic,110,211,<=120 mg/dl,normal,104,no,0.3,flat,0,normal,mild
+57,female,asymptomatic,150,201,<=120 mg/dl,normal,144,no,2.4,flat,2,reversible defect,none
+59,male,non-anginal pain,125,240,<=120 mg/dl,normal,130,yes,1.9,downsloping,2,reversible defect,severe
+67,male,asymptomatic,110,265,<=120 mg/dl,LV hypertrophy,120,yes,0.0,flat,3,normal,none
+51,male,non-anginal pain,140,277,<=120 mg/dl,normal,149,no,1.4,upsloping,0,normal,mild
+63,male,non-anginal pain,134,188,>120 mg/dl,LV hypertrophy,157,no,2.9,flat,0,normal,moderate
+58,male,asymptomatic,138,130,<=120 mg/dl,LV hypertrophy,118,yes,1.5,flat,0,normal,mild
+64,female,asymptomatic,130,389,<=120 mg/dl,LV hypertrophy,168,no,1.2,flat,2,normal,moderate
+54,male,asymptomatic,138,217,<=120 mg/dl,normal,150,no,1.0,upsloping,3,reversible defect,severe
+77,male,atypical angina,160,223,<=120 mg/dl,LV hypertrophy,134,no,1.8,upsloping,3,normal,moderate
+65,male,asymptomatic,130,259,<=120 mg/dl,normal,132,yes,1.4,flat,1,reversible defect,none
+38,male,atypical angina,120,216,<=120 mg/dl,LV hypertrophy,138,no,1.7,upsloping,1,normal,none
+58,male,non-anginal pain,120,240,<=120 mg/dl,normal,132,no,0.0,upsloping,0,normal,none
+55,female,atypical angina,120,277,<=120 mg/dl,normal,152,no,0.5,flat,0,fixed defect,moderate
+56,female,non-anginal pain,128,203,<=120 mg/dl,normal,162,yes,0.0,upsloping,0,normal,moderate
+41,male,asymptomatic,100,197,<=120 mg/dl,normal,169,no,0.0,flat,0,normal,none
+47,male,asymptomatic,109,261,>120 mg/dl,normal,147,no,0.0,upsloping,0,normal,none
+57,male,atypical angina,151,242,<=120 mg/dl,normal,130,yes,2.8,flat,1,reversible defect,none
+40,male,asymptomatic,124,174,<=120 mg/dl,LV hypertrophy,162,no,3.2,upsloping,0,reversible defect,none
+65,male,asymptomatic,152,235,<=120 mg/dl,LV hypertrophy,154,yes,2.6,upsloping,0,reversible defect,moderate
+53,male,atypical angina,110,177,<=120 mg/dl,normal,182,yes,0.0,upsloping,1,normal,moderate
+65,male,asymptomatic,142,169,<=120 mg/dl,normal,126,no,2.6,flat,3,reversible defect,severe
+62,male,atypical angina,130,197,<=120 mg/dl,LV hypertrophy,149,yes,1.2,upsloping,2,normal,none
+53,male,non-anginal pain,110,231,>120 mg/dl,LV hypertrophy,162,no,0.0,upsloping,0,normal,none
+58,male,non-anginal pain,130,246,<=120 mg/dl,LV hypertrophy,153,no,0.0,flat,2,normal,mild
+41,male,typical angina,120,288,<=120 mg/dl,normal,152,yes,0.2,upsloping,0,normal,none
+54,male,asymptomatic,120,317,<=120 mg/dl,LV hypertrophy,162,no,0.0,upsloping,0,reversible defect,moderate
+54,male,non-anginal pain,120,266,<=120 mg/dl,LV hypertrophy,154,yes,3.4,flat,0,reversible defect,none
+62,male,atypical angina,130,213,<=120 mg/dl,normal,150,no,0.0,upsloping,3,normal,none
+58,male,asymptomatic,131,203,<=120 mg/dl,LV hypertrophy,163,yes,1.8,flat,3,reversible defect,none
+39,male,non-anginal pain,170,173,>120 mg/dl,normal,182,no,1.9,upsloping,0,reversible defect,none
+49,male,asymptomatic,140,310,<=120 mg/dl,normal,144,yes,0.2,flat,1,normal,very severe
+56,female,non-anginal pain,140,286,>120 mg/dl,LV hypertrophy,160,no,0.0,upsloping,1,normal,mild
+41,male,asymptomatic,112,204,<=120 mg/dl,normal,156,yes,1.0,upsloping,0,reversible defect,none
+60,male,asymptomatic,174,213,<=120 mg/dl,LV hypertrophy,154,no,1.6,flat,0,normal,mild
+39,male,non-anginal pain,130,254,<=120 mg/dl,LV hypertrophy,195,no,0.0,upsloping,0,normal,none
+57,female,asymptomatic,134,201,<=120 mg/dl,normal,170,yes,0.1,flat,0,reversible defect,moderate
+47,male,asymptomatic,110,233,<=120 mg/dl,LV hypertrophy,132,yes,0.6,flat,1,normal,none
+59,male,asymptomatic,132,208,<=120 mg/dl,normal,155,no,1.2,flat,1,reversible defect,none
+54,male,atypical angina,140,246,<=120 mg/dl,LV hypertrophy,165,yes,0.8,flat,0,normal,severe
+48,male,asymptomatic,114,175,<=120 mg/dl,normal,141,no,1.4,flat,2,normal,none
+54,male,asymptomatic,120,226,<=120 mg/dl,normal,109,no,2.6,flat,1,reversible defect,severe
+63,male,non-anginal pain,150,229,<=120 mg/dl,normal,160,yes,0.0,flat,0,normal,mild
+58,female,asymptomatic,160,406,<=120 mg/dl,LV hypertrophy,152,yes,0.6,flat,2,normal,none
+41,male,asymptomatic,109,270,<=120 mg/dl,LV hypertrophy,142,yes,1.0,upsloping,0,normal,none
+54,male,atypical angina,125,212,<=120 mg/dl,normal,139,no,1.2,upsloping,0,reversible defect,severe
+55,male,asymptomatic,125,288,<=120 mg/dl,normal,125,no,4.0,flat,0,reversible defect,none
+60,male,asymptomatic,130,195,<=120 mg/dl,normal,174,no,0.0,upsloping,3,reversible defect,moderate
+60,female,asymptomatic,128,262,<=120 mg/dl,LV hypertrophy,140,no,1.5,flat,1,normal,severe
+39,female,non-anginal pain,150,256,<=120 mg/dl,normal,156,no,0.0,flat,0,normal,none
+42,male,asymptomatic,150,253,>120 mg/dl,LV hypertrophy,163,no,0.0,flat,0,normal,mild
+35,female,non-anginal pain,100,169,>120 mg/dl,normal,178,no,0.2,flat,0,fixed defect,very severe
+40,female,asymptomatic,103,303,>120 mg/dl,LV hypertrophy,133,no,0.0,flat,0,normal,none
+58,male,asymptomatic,140,255,<=120 mg/dl,normal,109,no,0.4,flat,2,normal,severe
+59,male,non-anginal pain,140,245,>120 mg/dl,ST-T abnormality,151,no,1.6,upsloping,1,reversible defect,mild
+55,male,asymptomatic,180,254,<=120 mg/dl,LV hypertrophy,105,no,3.6,downsloping,0,reversible defect,severe
+60,female,asymptomatic,120,204,<=120 mg/dl,LV hypertrophy,118,no,1.2,flat,3,normal,none
+58,male,non-anginal pain,145,265,<=120 mg/dl,LV hypertrophy,125,no,0.6,flat,0,reversible defect,moderate
+58,female,asymptomatic,120,282,<=120 mg/dl,normal,145,no,0.0,upsloping,1,normal,very severe
+67,male,asymptomatic,145,224,>120 mg/dl,normal,142,yes,3.6,flat,1,reversible defect,severe
+52,male,atypical angina,135,186,<=120 mg/dl,LV hypertrophy,132,no,1.9,flat,0,normal,none
+60,male,asymptomatic,134,392,<=120 mg/dl,LV hypertrophy,141,yes,1.2,flat,0,normal,none
+54,female,asymptomatic,130,294,<=120 mg/dl,normal,144,yes,1.4,upsloping,1,reversible defect,none
+58,male,asymptomatic,120,244,<=120 mg/dl,LV hypertrophy,142,no,0.0,upsloping,0,normal,severe
+42,female,asymptomatic,118,228,<=120 mg/dl,normal,163,yes,0.0,upsloping,0,normal,mild
+51,male,typical angina,130,197,<=120 mg/dl,normal,130,no,2.5,flat,0,reversible defect,none
+46,male,asymptomatic,140,133,>120 mg/dl,normal,154,yes,1.8,flat,1,normal,none
+65,male,asymptomatic,120,214,<=120 mg/dl,LV hypertrophy,141,yes,1.2,upsloping,1,normal,mild
+64,female,atypical angina,134,209,<=120 mg/dl,normal,150,no,1.0,flat,3,normal,none
+67,female,atypical angina,180,274,<=120 mg/dl,LV hypertrophy,171,no,0.0,flat,0,normal,severe
+64,male,asymptomatic,112,273,<=120 mg/dl,LV hypertrophy,138,no,0.0,upsloping,1,reversible defect,none
+57,female,asymptomatic,120,269,<=120 mg/dl,LV hypertrophy,125,yes,1.5,downsloping,3,normal,none
+59,male,asymptomatic,178,313,<=120 mg/dl,normal,125,yes,0.8,flat,0,fixed defect,none
+46,female,non-anginal pain,171,329,<=120 mg/dl,LV hypertrophy,181,no,0.0,upsloping,0,normal,none
+54,male,non-anginal pain,140,315,<=120 mg/dl,normal,170,yes,0.0,upsloping,0,reversible defect,severe
+48,male,non-anginal pain,140,195,>120 mg/dl,normal,173,no,0.6,upsloping,1,normal,moderate
+44,female,atypical angina,125,247,<=120 mg/dl,LV hypertrophy,184,no,0.0,upsloping,0,normal,none
+39,male,typical angina,120,226,>120 mg/dl,LV hypertrophy,182,no,0.0,upsloping,0,reversible defect,none
+42,female,non-anginal pain,160,266,<=120 mg/dl,normal,165,no,0.0,upsloping,0,reversible defect,moderate
+51,male,asymptomatic,118,221,<=120 mg/dl,LV hypertrophy,110,no,3.4,flat,2,normal,none
+68,male,asymptomatic,160,233,<=120 mg/dl,LV hypertrophy,131,yes,4.4,flat,0,reversible defect,none
+56,male,atypical angina,130,270,<=120 mg/dl,LV hypertrophy,195,no,0.0,flat,0,normal,none
+64,male,non-anginal pain,110,330,<=120 mg/dl,normal,163,no,0.0,upsloping,0,normal,moderate
+35,male,atypical angina,112,197,<=120 mg/dl,LV hypertrophy,116,yes,2.0,flat,0,normal,mild
+44,female,non-anginal pain,120,213,>120 mg/dl,normal,172,no,0.0,flat,0,normal,none
+54,male,asymptomatic,120,196,>120 mg/dl,normal,92,no,1.4,flat,0,reversible defect,none
+59,female,non-anginal pain,128,234,<=120 mg/dl,LV hypertrophy,178,no,1.6,flat,0,normal,none
+56,female,asymptomatic,110,241,<=120 mg/dl,LV hypertrophy,172,no,1.6,flat,1,normal,mild
+67,male,non-anginal pain,125,243,<=120 mg/dl,normal,150,no,2.6,upsloping,2,normal,moderate
+44,male,atypical angina,108,212,<=120 mg/dl,normal,122,yes,1.6,upsloping,1,normal,none
+41,female,non-anginal pain,100,226,<=120 mg/dl,normal,145,no,0.2,upsloping,0,normal,none
+41,male,non-anginal pain,177,210,<=120 mg/dl,LV hypertrophy,172,no,0.8,upsloping,0,reversible defect,none
+56,male,typical angina,120,245,<=120 mg/dl,normal,179,no,0.2,upsloping,0,reversible defect,none
+57,male,non-anginal pain,135,246,<=120 mg/dl,normal,130,yes,0.8,upsloping,0,normal,mild
+58,female,asymptomatic,102,258,<=120 mg/dl,LV hypertrophy,165,no,0.6,flat,2,reversible defect,moderate
+45,male,asymptomatic,122,295,<=120 mg/dl,normal,174,yes,0.1,upsloping,0,normal,none
+54,male,non-anginal pain,112,222,<=120 mg/dl,LV hypertrophy,179,no,0.2,upsloping,0,normal,none
+45,male,asymptomatic,136,294,<=120 mg/dl,LV hypertrophy,132,yes,1.4,downsloping,2,reversible defect,moderate
+64,female,asymptomatic,140,357,>120 mg/dl,LV hypertrophy,152,yes,0.0,upsloping,0,reversible defect,none
+59,male,asymptomatic,130,294,<=120 mg/dl,LV hypertrophy,162,yes,1.2,upsloping,2,normal,mild
+51,male,asymptomatic,140,244,>120 mg/dl,LV hypertrophy,162,yes,2.9,downsloping,0,reversible defect,very severe
+58,male,non-anginal pain,150,232,<=120 mg/dl,normal,183,no,0.0,upsloping,0,normal,none
+44,male,asymptomatic,120,231,>120 mg/dl,LV hypertrophy,140,no,3.2,downsloping,0,reversible defect,none
+43,male,atypical angina,140,328,<=120 mg/dl,LV hypertrophy,178,no,0.0,flat,0,normal,mild
+58,female,asymptomatic,112,239,<=120 mg/dl,normal,112,yes,1.2,flat,0,normal,moderate
+57,male,asymptomatic,150,274,<=120 mg/dl,LV hypertrophy,145,no,1.0,flat,0,normal,none
+60,female,typical angina,150,315,>120 mg/dl,normal,152,no,0.0,upsloping,0,normal,severe
+59,male,asymptomatic,112,319,<=120 mg/dl,LV hypertrophy,125,no,0.2,flat,0,normal,mild
+65,male,atypical angina,124,240,<=120 mg/dl,normal,140,yes,1.2,upsloping,0,normal,none
+62,male,atypical angina,130,206,<=120 mg/dl,normal,131,yes,0.2,flat,3,reversible defect,none
+58,male,asymptomatic,115,246,<=120 mg/dl,normal,154,no,0.0,upsloping,0,normal,moderate
+71,female,asymptomatic,140,244,<=120 mg/dl,normal,126,no,0.8,flat,1,normal,none
+62,female,asymptomatic,110,302,<=120 mg/dl,normal,105,yes,0.8,flat,2,normal,moderate
+57,male,atypical angina,160,289,<=120 mg/dl,LV hypertrophy,170,no,3.0,flat,0,normal,none
+53,male,asymptomatic,110,230,<=120 mg/dl,LV hypertrophy,169,no,0.4,upsloping,0,normal,none
+70,male,asymptomatic,97,285,<=120 mg/dl,normal,96,yes,2.8,flat,2,reversible defect,none
+56,male,asymptomatic,110,329,<=120 mg/dl,LV hypertrophy,147,no,0.2,upsloping,0,reversible defect,mild
+70,male,non-anginal pain,120,231,<=120 mg/dl,normal,120,yes,0.5,flat,0,reversible defect,mild
+42,female,asymptomatic,110,178,<=120 mg/dl,LV hypertrophy,137,yes,1.4,flat,0,fixed defect,moderate
+55,male,non-anginal pain,140,204,<=120 mg/dl,LV hypertrophy,153,yes,0.0,upsloping,1,normal,moderate
+50,male,asymptomatic,136,282,<=120 mg/dl,LV hypertrophy,152,no,0.2,upsloping,1,normal,none
+41,female,asymptomatic,120,288,<=120 mg/dl,normal,140,no,0.8,flat,0,reversible defect,none
+58,male,asymptomatic,150,266,<=120 mg/dl,LV hypertrophy,126,no,1.6,flat,2,reversible defect,none
+35,male,atypical angina,124,327,<=120 mg/dl,normal,157,no,0.2,flat,0,reversible defect,mild
+65,male,asymptomatic,132,273,<=120 mg/dl,LV hypertrophy,147,yes,0.0,flat,3,reversible defect,none
+67,male,non-anginal pain,120,328,<=120 mg/dl,LV hypertrophy,124,yes,0.0,upsloping,0,reversible defect,mild
+53,female,asymptomatic,170,326,<=120 mg/dl,LV hypertrophy,172,yes,0.0,upsloping,0,reversible defect,very severe
+57,female,non-anginal pain,120,223,<=120 mg/dl,normal,148,no,0.3,flat,0,normal,none
+54,female,non-anginal pain,97,214,<=120 mg/dl,normal,169,no,0.0,upsloping,0,fixed defect,severe
+41,male,non-anginal pain,130,206,<=120 mg/dl,LV hypertrophy,163,no,0.0,upsloping,1,normal,none
+56,female,asymptomatic,125,218,<=120 mg/dl,normal,112,no,1.5,flat,1,reversible defect,mild
+41,male,atypical angina,120,179,<=120 mg/dl,LV hypertrophy,175,no,1.4,flat,0,normal,mild
+54,male,non-anginal pain,105,289,<=120 mg/dl,normal,158,yes,0.0,upsloping,0,fixed defect,mild
+56,female,non-anginal pain,107,157,>120 mg/dl,normal,126,no,1.9,flat,1,reversible defect,none
+56,male,asymptomatic,124,245,<=120 mg/dl,LV hypertrophy,163,no,0.0,upsloping,1,fixed defect,none
+48,male,asymptomatic,125,325,<=120 mg/dl,normal,158,yes,0.8,upsloping,0,normal,mild
+57,male,non-anginal pain,156,206,<=120 mg/dl,LV hypertrophy,186,no,0.8,flat,0,normal,none
+64,male,asymptomatic,120,199,>120 mg/dl,normal,123,yes,0.4,upsloping,1,normal,none
+54,male,atypical angina,140,329,<=120 mg/dl,normal,155,no,1.4,flat,0,normal,none
+50,male,non-anginal pain,150,244,<=120 mg/dl,LV hypertrophy,160,no,0.0,flat,0,reversible defect,none
+49,male,asymptomatic,94,203,<=120 mg/dl,LV hypertrophy,154,yes,0.0,upsloping,0,reversible defect,none
+56,male,non-anginal pain,120,201,<=120 mg/dl,LV hypertrophy,103,no,0.0,upsloping,1,normal,moderate
+38,female,non-anginal pain,166,275,<=120 mg/dl,LV hypertrophy,162,yes,0.8,upsloping,1,normal,moderate
+48,male,atypical angina,191,204,<=120 mg/dl,normal,161,no,0.0,upsloping,0,normal,none
+67,male,atypical angina,120,215,<=120 mg/dl,normal,122,no,0.0,flat,0,fixed defect,mild
+51,female,non-anginal pain,140,227,<=120 mg/dl,normal,147,no,2.1,upsloping,1,reversible defect,mild
+66,male,non-anginal pain,142,253,<=120 mg/dl,normal,140,yes,0.0,flat,3,normal,none
+45,male,asymptomatic,120,274,<=120 mg/dl,normal,171,yes,0.6,upsloping,2,reversible defect,mild
+54,male,typical angina,160,269,<=120 mg/dl,normal,140,no,1.5,upsloping,1,reversible defect,none
+44,male,asymptomatic,100,266,<=120 mg/dl,normal,171,no,0.3,flat,0,normal,moderate
+51,male,asymptomatic,130,195,<=120 mg/dl,normal,151,no,0.0,upsloping,3,reversible defect,moderate
+58,male,atypical angina,160,204,<=120 mg/dl,normal,155,no,0.2,upsloping,2,reversible defect,severe
+57,male,non-anginal pain,144,203,<=120 mg/dl,normal,157,no,2.0,upsloping,2,fixed defect,none
+61,female,asymptomatic,120,260,>120 mg/dl,normal,124,yes,1.6,flat,1,reversible defect,very severe
+65,female,non-anginal pain,152,278,>120 mg/dl,LV hypertrophy,155,no,0.0,upsloping,0,fixed defect,severe
+59,male,asymptomatic,138,303,<=120 mg/dl,LV hypertrophy,162,no,0.2,upsloping,0,normal,none
+70,female,atypical angina,180,245,>120 mg/dl,LV hypertrophy,171,no,1.4,flat,0,normal,severe
+56,male,asymptomatic,150,312,<=120 mg/dl,LV hypertrophy,161,yes,2.7,downsloping,0,normal,none
+68,female,asymptomatic,123,286,<=120 mg/dl,normal,153,no,1.6,flat,2,normal,none
+58,male,asymptomatic,130,198,<=120 mg/dl,normal,162,no,1.8,upsloping,0,reversible defect,none
+53,female,non-anginal pain,110,233,<=120 mg/dl,normal,150,no,0.2,upsloping,3,fixed defect,none
+43,male,asymptomatic,112,203,<=120 mg/dl,normal,162,no,0.0,upsloping,0,reversible defect,mild
+40,male,non-anginal pain,128,215,<=120 mg/dl,normal,157,no,1.0,flat,0,reversible defect,none
+60,male,asymptomatic,130,208,<=120 mg/dl,normal,168,no,1.5,flat,0,reversible defect,none
+58,female,asymptomatic,140,306,<=120 mg/dl,normal,137,no,3.0,flat,2,reversible defect,none
+44,female,asymptomatic,98,220,<=120 mg/dl,normal,163,no,0.3,upsloping,0,normal,mild
+43,female,atypical angina,110,211,<=120 mg/dl,normal,169,no,0.0,flat,0,normal,none
+57,male,non-anginal pain,118,256,<=120 mg/dl,LV hypertrophy,169,no,0.0,upsloping,0,normal,none
+47,male,atypical angina,130,249,<=120 mg/dl,LV hypertrophy,108,yes,0.3,flat,0,reversible defect,mild
+55,male,typical angina,150,243,<=120 mg/dl,normal,160,no,0.2,upsloping,0,reversible defect,none
+49,female,typical angina,180,275,<=120 mg/dl,LV hypertrophy,178,no,0.0,upsloping,0,reversible defect,none
+41,male,non-anginal pain,120,238,<=120 mg/dl,LV hypertrophy,182,no,0.5,upsloping,0,normal,none
+50,male,asymptomatic,110,231,<=120 mg/dl,normal,162,no,0.8,flat,0,reversible defect,none
+68,male,non-anginal pain,144,243,<=120 mg/dl,LV hypertrophy,140,no,2.2,upsloping,0,normal,severe
+62,female,asymptomatic,130,254,<=120 mg/dl,normal,150,yes,0.0,upsloping,2,reversible defect,mild
+61,male,asymptomatic,160,137,>120 mg/dl,LV hypertrophy,76,yes,5.4,downsloping,3,reversible defect,mild
+61,male,non-anginal pain,106,167,<=120 mg/dl,LV hypertrophy,145,no,0.0,upsloping,1,normal,none
+37,male,atypical angina,124,245,<=120 mg/dl,LV hypertrophy,173,yes,0.0,upsloping,0,normal,none
+50,male,atypical angina,121,219,<=120 mg/dl,LV hypertrophy,162,no,1.6,flat,3,normal,none
+44,female,typical angina,150,276,<=120 mg/dl,normal,169,no,1.9,upsloping,2,normal,none
+49,female,asymptomatic,150,289,<=120 mg/dl,LV hypertrophy,163,yes,1.2,flat,0,reversible defect,mild
+59,male,asymptomatic,125,232,<=120 mg/dl,normal,144,yes,2.4,flat,3,reversible defect,none
+39,male,non-anginal pain,108,138,<=120 mg/dl,normal,171,no,0.0,upsloping,0,fixed defect,none
+62,male,non-anginal pain,145,268,>120 mg/dl,LV hypertrophy,111,no,1.6,flat,2,reversible defect,severe
+45,male,asymptomatic,120,249,<=120 mg/dl,normal,165,no,2.8,flat,0,normal,severe
+54,male,non-anginal pain,140,235,>120 mg/dl,normal,166,no,0.6,upsloping,0,normal,mild
+43,male,atypical angina,160,269,<=120 mg/dl,LV hypertrophy,183,yes,0.3,flat,1,normal,none
+71,male,asymptomatic,150,244,<=120 mg/dl,normal,148,no,0.6,flat,1,normal,mild
+70,male,non-anginal pain,160,302,<=120 mg/dl,LV hypertrophy,131,yes,2.0,flat,0,reversible defect,none
+38,male,non-anginal pain,173,212,<=120 mg/dl,LV hypertrophy,177,no,0.0,upsloping,0,reversible defect,mild
+55,female,asymptomatic,125,254,<=120 mg/dl,normal,164,yes,2.0,upsloping,0,reversible defect,severe
+61,female,asymptomatic,130,304,<=120 mg/dl,normal,169,yes,1.8,flat,1,normal,mild
+53,male,non-anginal pain,170,245,>120 mg/dl,LV hypertrophy,160,no,2.4,flat,0,reversible defect,severe
+65,female,asymptomatic,134,299,>120 mg/dl,normal,178,no,0.0,upsloping,3,reversible defect,severe
+56,male,non-anginal pain,162,271,<=120 mg/dl,LV hypertrophy,152,no,1.2,upsloping,0,normal,moderate
+62,male,typical angina,140,262,<=120 mg/dl,normal,161,no,1.0,upsloping,0,normal,severe
+76,female,asymptomatic,128,271,<=120 mg/dl,normal,116,yes,0.5,flat,2,normal,mild
+43,male,atypical angina,135,160,<=120 mg/dl,normal,99,yes,0.0,upsloping,0,reversible defect,very severe
+35,male,asymptomatic,125,216,<=120 mg/dl,LV hypertrophy,173,no,1.5,flat,0,reversible defect,none
+70,male,asymptomatic,138,259,>120 mg/dl,ST-T abnormality,126,no,1.4,upsloping,2,normal,moderate
+50,female,asymptomatic,153,247,<=120 mg/dl,LV hypertrophy,165,no,0.0,upsloping,0,fixed defect,severe
+58,male,asymptomatic,110,254,>120 mg/dl,normal,109,yes,1.2,upsloping,2,fixed defect,none
+44,female,asymptomatic,130,178,<=120 mg/dl,normal,162,no,0.0,upsloping,0,reversible defect,none
+54,female,asymptomatic,140,201,<=120 mg/dl,normal,142,yes,0.0,upsloping,2,reversible defect,none
+52,female,asymptomatic,139,212,<=120 mg/dl,normal,154,no,0.0,upsloping,0,reversible defect,moderate
+62,male,asymptomatic,128,201,>120 mg/dl,LV hypertrophy,152,no,0.0,upsloping,2,normal,moderate
+57,male,typical angina,140,267,<=120 mg/dl,LV hypertrophy,142,no,0.0,upsloping,0,normal,mild
+70,female,typical angina,120,217,<=120 mg/dl,normal,116,no,0.0,upsloping,1,reversible defect,moderate
+58,female,asymptomatic,122,275,<=120 mg/dl,normal,131,yes,1.0,flat,0,normal,severe
+58,male,asymptomatic,180,325,<=120 mg/dl,LV hypertrophy,148,yes,0.6,upsloping,2,normal,mild
+51,male,typical angina,150,287,<=120 mg/dl,LV hypertrophy,143,no,1.8,upsloping,0,normal,none
+63,female,non-anginal pain,135,211,<=120 mg/dl,normal,173,yes,0.9,upsloping,0,reversible defect,none
+50,female,asymptomatic,150,228,<=120 mg/dl,LV hypertrophy,142,yes,4.4,downsloping,0,normal,severe
+58,female,atypical angina,124,328,<=120 mg/dl,normal,95,yes,4.7,flat,0,normal,mild
+68,male,asymptomatic,140,153,<=120 mg/dl,normal,144,no,0.2,upsloping,0,normal,none
+68,male,asymptomatic,153,205,<=120 mg/dl,LV hypertrophy,127,yes,2.6,flat,1,reversible defect,moderate
+57,male,asymptomatic,108,308,<=120 mg/dl,normal,139,no,2.0,upsloping,1,reversible defect,none
+56,female,non-anginal pain,120,315,<=120 mg/dl,ST-T abnormality,172,no,0.0,upsloping,1,normal,none
+56,male,asymptomatic,165,237,<=120 mg/dl,LV hypertrophy,122,no,1.0,upsloping,1,normal,severe
+67,male,asymptomatic,130,341,<=120 mg/dl,LV hypertrophy,146,yes,0.6,upsloping,3,normal,none
+43,female,asymptomatic,130,230,<=120 mg/dl,normal,139,yes,2.6,flat,0,reversible defect,mild
+60,male,asymptomatic,130,259,>120 mg/dl,normal,95,yes,6.2,downsloping,1,reversible defect,mild
+66,female,atypical angina,120,232,>120 mg/dl,normal,125,no,0.0,flat,0,normal,moderate
+67,female,asymptomatic,120,309,>120 mg/dl,LV hypertrophy,125,yes,0.0,upsloping,3,normal,none
+69,male,asymptomatic,130,204,>120 mg/dl,LV hypertrophy,120,yes,1.2,flat,3,normal,none
+64,male,non-anginal pain,140,234,<=120 mg/dl,LV hypertrophy,108,no,0.2,upsloping,0,normal,mild
+60,female,asymptomatic,152,283,<=120 mg/dl,normal,144,yes,0.1,upsloping,0,reversible defect,none
+62,male,non-anginal pain,120,291,>120 mg/dl,LV hypertrophy,152,no,0.2,upsloping,0,normal,severe
+60,male,asymptomatic,132,206,<=120 mg/dl,LV hypertrophy,152,yes,1.2,flat,0,reversible defect,mild
+60,male,non-anginal pain,110,200,<=120 mg/dl,normal,116,no,1.4,upsloping,1,reversible defect,mild
+44,male,non-anginal pain,110,222,<=120 mg/dl,normal,178,no,0.0,flat,0,reversible defect,none
+44,male,asymptomatic,110,305,<=120 mg/dl,normal,152,no,1.2,downsloping,0,normal,severe
+64,female,non-anginal pain,130,212,<=120 mg/dl,LV hypertrophy,177,no,0.2,upsloping,2,reversible defect,severe
+60,male,non-anginal pain,130,243,>120 mg/dl,normal,155,no,2.5,upsloping,1,normal,none
+55,female,atypical angina,135,231,<=120 mg/dl,normal,172,no,1.0,upsloping,0,reversible defect,none
+75,male,non-anginal pain,150,263,<=120 mg/dl,LV hypertrophy,105,no,0.0,flat,1,normal,mild
+52,male,non-anginal pain,120,220,<=120 mg/dl,LV hypertrophy,140,yes,0.8,flat,0,reversible defect,mild
+55,male,non-anginal pain,178,308,>120 mg/dl,normal,172,no,1.9,flat,1,normal,none
+48,female,non-anginal pain,125,166,<=120 mg/dl,LV hypertrophy,142,no,1.2,upsloping,1,reversible defect,none
+57,male,non-anginal pain,139,302,<=120 mg/dl,LV hypertrophy,150,yes,3.6,downsloping,2,normal,mild
+53,male,asymptomatic,140,287,<=120 mg/dl,LV hypertrophy,146,yes,3.4,downsloping,0,normal,moderate
+53,male,asymptomatic,130,274,<=120 mg/dl,LV hypertrophy,149,no,0.0,upsloping,0,reversible defect,none
+65,female,asymptomatic,118,225,>120 mg/dl,normal,109,no,1.0,upsloping,0,fixed defect,none
+37,male,atypical angina,130,225,<=120 mg/dl,normal,174,no,0.0,upsloping,1,reversible defect,severe
+49,female,asymptomatic,125,199,>120 mg/dl,normal,151,yes,1.0,upsloping,0,normal,none
+60,female,asymptomatic,113,254,<=120 mg/dl,normal,143,yes,0.6,upsloping,0,normal,mild
+67,male,asymptomatic,133,282,<=120 mg/dl,LV hypertrophy,114,yes,1.2,flat,0,normal,none
+52,male,non-anginal pain,140,266,<=120 mg/dl,LV hypertrophy,140,no,1.2,flat,0,normal,mild
+62,female,asymptomatic,118,271,>120 mg/dl,LV hypertrophy,132,yes,0.0,upsloping,3,fixed defect,none
+47,male,asymptomatic,140,237,<=120 mg/dl,LV hypertrophy,166,no,0.0,upsloping,0,normal,moderate
+60,male,non-anginal pain,110,174,<=120 mg/dl,ST-T abnormality,104,yes,0.5,upsloping,3,normal,none
+42,male,asymptomatic,110,211,<=120 mg/dl,ST-T abnormality,173,no,2.0,flat,2,normal,none
+51,male,non-anginal pain,159,306,<=120 mg/dl,ST-T abnormality,151,no,0.0,upsloping,0,fixed defect,none
+67,male,asymptomatic,113,266,<=120 mg/dl,normal,123,yes,0.0,upsloping,1,normal,mild
+60,male,typical angina,152,214,<=120 mg/dl,LV hypertrophy,179,no,2.2,upsloping,1,normal,none
+56,male,non-anginal pain,130,207,<=120 mg/dl,normal,163,no,0.0,upsloping,2,reversible defect,none
+52,male,asymptomatic,120,321,<=120 mg/dl,normal,120,yes,4.2,flat,1,normal,none
+46,male,asymptomatic,152,307,<=120 mg/dl,LV hypertrophy,179,no,0.0,flat,0,normal,moderate
+62,male,atypical angina,120,250,>120 mg/dl,LV hypertrophy,156,no,2.1,flat,2,normal,severe
+61,female,non-anginal pain,120,283,<=120 mg/dl,normal,144,no,0.0,upsloping,0,normal,none
+57,female,asymptomatic,118,403,<=120 mg/dl,normal,173,no,0.0,upsloping,0,normal,none
+63,female,non-anginal pain,135,275,<=120 mg/dl,normal,147,yes,0.0,upsloping,0,normal,none
+52,female,asymptomatic,150,341,>120 mg/dl,LV hypertrophy,112,yes,1.2,flat,3,reversible defect,severe
+56,female,typical angina,132,234,<=120 mg/dl,LV hypertrophy,165,no,1.4,flat,1,normal,none
+42,male,asymptomatic,118,228,<=120 mg/dl,LV hypertrophy,152,yes,0.4,flat,0,normal,mild
+55,male,asymptomatic,120,182,<=120 mg/dl,ST-T abnormality,121,yes,0.0,flat,0,normal,severe
+47,male,asymptomatic,140,198,<=120 mg/dl,normal,187,no,0.0,upsloping,3,normal,moderate
+53,male,asymptomatic,110,309,<=120 mg/dl,LV hypertrophy,172,no,0.0,flat,0,normal,none
+41,male,atypical angina,128,299,<=120 mg/dl,LV hypertrophy,157,no,0.6,flat,0,normal,none
+57,male,typical angina,145,303,>120 mg/dl,normal,188,no,1.0,upsloping,0,normal,none
+47,male,asymptomatic,156,243,<=120 mg/dl,normal,154,yes,0.0,upsloping,2,reversible defect,severe
+43,male,typical angina,101,245,<=120 mg/dl,normal,141,yes,0.0,flat,0,normal,none
+43,male,asymptomatic,108,203,<=120 mg/dl,normal,157,yes,1.9,flat,0,reversible defect,none
