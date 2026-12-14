@@ -16,6 +16,19 @@ from sklearn.model_selection import train_test_split
 logger = logging.getLogger(__name__)
 
 
+def __to_numeric(data: pandas.DataFrame) -> pandas.DataFrame:
+    """One-hot encode the non-numeric columns, leaving the caller's frame alone.
+
+    The plots that fit a classifier or compute a correlation matrix only accept
+    numbers, while clinical data is usually mixed. Encoding here keeps the
+    caller from having to do it.
+    """
+    categorical = list(data.select_dtypes(exclude="number").columns)
+    if not categorical:
+        return data
+    return pd.get_dummies(data, columns=categorical, dtype=float)
+
+
 def __resolve_categorical_y_scale(
     y_scale: Literal["auto", "absolute", "relative"],
     real_count: int,
@@ -116,15 +129,16 @@ def plot_distributions(
             if len(real_col) != len(synthetic_col):
                 # Determine the length of the longest column
                 max_length = max(len(real_col), len(synthetic_col))
-                # Fill the shorter column with NaN values to match the length of the longest column
+                # Fill the shorter column with NaN values to match the length of the longest column.
+                # Integer columns are widened to float first, otherwise NaN cannot be padded in.
                 real_col = np.pad(
-                    real_col,
+                    real_col.astype(float),
                     pad_width=(0, max_length - len(real_col)),
                     mode="constant",
                     constant_values=np.nan,
                 )
                 synthetic_col = np.pad(
-                    synthetic_col,
+                    synthetic_col.astype(float),
                     pad_width=(0, max_length - len(synthetic_col)),
                     mode="constant",
                     constant_values=np.nan,
@@ -161,7 +175,7 @@ def plot_correlations(
     for idx, patient_type in enumerate([real, synthetic]):
         plt.figure()
         plt.title("Correlation")
-        ax = sns.heatmap(patient_type.corr(), vmin=-1, vmax=1)
+        ax = sns.heatmap(__to_numeric(patient_type).corr(), vmin=-1, vmax=1)
         fig = ax.get_figure()
         fig.savefig(store_destination + "/" + names[idx] + ".png", bbox_inches="tight")
 
@@ -183,6 +197,9 @@ def plot_shap_discrimination(
     # are not mutated: writing "label" in place would leak the column
     # into the caller's data and corrupt a pre-existing "label" column.
     combined_data = pd.concat([real.assign(label=1), synthetic.assign(label=0)])
+    # Encode after concatenating, so both frames end up with the same columns
+    # even if the synthetic data is missing a category the real data has.
+    combined_data = __to_numeric(combined_data)
 
     # Separate features and labels
     X = combined_data.drop("label", axis=1)

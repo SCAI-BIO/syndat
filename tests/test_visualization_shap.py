@@ -24,6 +24,16 @@ class TestPlotShapDiscrimination(unittest.TestCase):
         # Check if the plot file was created
         self.assertTrue(os.path.exists(self.save_path), "SHAP plot file was not created.")
 
+    def test_plot_shap_discrimination_handles_categorical_columns(self):
+        real = self.real.copy()
+        synthetic = self.synthetic.copy()
+        real["condition"] = np.random.choice(["A", "B", "C"], len(real))
+        synthetic["condition"] = np.random.choice(["A", "B"], len(synthetic))
+        with tempfile.TemporaryDirectory() as tmp:
+            save_path = os.path.join(tmp, "shap_plot.png")
+            plot_shap_discrimination(real, synthetic, save_path=save_path)
+            self.assertTrue(os.path.exists(save_path))
+
     def test_plot_shap_discrimination_does_not_mutate_inputs(self):
         real_before = self.real.copy(deep=True)
         synthetic_before = self.synthetic.copy(deep=True)
