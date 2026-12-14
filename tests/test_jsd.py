@@ -233,3 +233,11 @@ class Test(TestCase):
         })
         distribution = syndat.scores.distribution(real, synthetic)
         self.assertEqual(distribution, 100)
+
+    def test_distribution_rounds_instead_of_truncating(self):
+        # The raw score here is 84.66. The score is a percentage, so the
+        # fractional part rounds to 85 instead of being dropped to 84.
+        real = pd.DataFrame({'feature1': list('AAAAABBBBCC')})
+        synthetic = pd.DataFrame({'feature1': ['A', 'B', 'C']})
+        distribution = syndat.scores.distribution(real, synthetic)
+        self.assertEqual(distribution, 85)
