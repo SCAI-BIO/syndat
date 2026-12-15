@@ -11,7 +11,7 @@
 
 Syndat is a Python library to evaluate and visualize the quality of synthetic patient and clinical trial data. It computes synthetic data quality metrics for tabular datasets and aggregates them into three normalized scores (distribution, correlation and discrimination). Beyond metrics, Syndat visualizes how close synthetic data is to the real data: feature distributions, correlation structures, summary statistics and SHAP-based discrimination plots. It also allows users to generate stratified and interpretable visualisations, including raincloud plots, GOF plots, and trajectory comparisons, offering deeper insights into the quality of synthetic clinical data across different subgroups.
 
-For a browser-based workflow, the [SYNDAT Dashboard](https://syndat.scai.fraunhofer.de](https://github.com/nfdi4health/syndat-dashboard)) wraps Syndat in a web application that adds privacy risk estimates (via [anonymeter](https://github.com/statice/anonymeter)) alongside the quality scores. Use it if you need a privacy assessment; the `syndat` package itself covers quality only.
+For a browser-based workflow, the [SYNDAT Dashboard](https://github.com/nfdi4health/syndat-dashboard) wraps Syndat in a web application that adds privacy risk estimates (via [anonymeter](https://github.com/statice/anonymeter)) alongside the quality scores. Use it if you need a privacy assessment; the `syndat` package itself covers quality only.
 
 # Installation
 
