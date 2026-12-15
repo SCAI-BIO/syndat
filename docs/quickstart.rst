@@ -75,3 +75,8 @@ Examples
 
 See the `examples/` folder on GitHub for end-to-end demos:
 https://github.com/SCAI-BIO/syndat/tree/main/examples
+
+``examples/demo_tabular.ipynb`` runs the whole flow on a real clinical dataset
+and a synthetic copy of it, with the plots and printed scores inline, including
+how to score against a held-out split instead of the rows the generator was
+fitted on.

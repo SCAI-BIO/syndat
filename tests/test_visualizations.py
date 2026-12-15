@@ -44,6 +44,18 @@ class TestPlotFunctions(unittest.TestCase):
         self.assertIn("num_feature.png", output_files)
         self.assertIn("cat_feature.png", output_files)
 
+    def test_plot_distributions_integer_column_with_unequal_lengths(self):
+        real = self.real.copy()
+        real["int_feature"] = np.random.randint(20, 80, len(real))
+        synthetic_larger = pd.concat(
+            [self.synthetic, self.synthetic.iloc[:20]], ignore_index=True
+        )
+        synthetic_larger["int_feature"] = np.random.randint(
+            20, 80, len(synthetic_larger)
+        )
+        plot_distributions(real, synthetic_larger, store_destination=self.store_path)
+        self.assertIn("int_feature.png", os.listdir(self.store_path))
+
     def test_plot_distributions_relative_frequency_creates_plots(self):
         synthetic_larger = pd.concat(
             [self.synthetic, self.synthetic.iloc[:20]], ignore_index=True
@@ -89,6 +101,12 @@ class TestPlotFunctions(unittest.TestCase):
         plot_correlations(
             self.real[["num_feature"]], self.synthetic[["num_feature"]], self.store_path
         )
+        output_files = os.listdir(self.store_path)
+        self.assertIn("real_corr.png", output_files)
+        self.assertIn("synthetic_corr.png", output_files)
+
+    def test_plot_correlations_handles_categorical_columns(self):
+        plot_correlations(self.real, self.synthetic, self.store_path)
         output_files = os.listdir(self.store_path)
         self.assertIn("real_corr.png", output_files)
         self.assertIn("synthetic_corr.png", output_files)

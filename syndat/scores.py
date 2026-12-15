@@ -45,7 +45,7 @@ def distribution(real: pd.DataFrame, synthetic: pd.DataFrame, n_unique_threshold
     # Initialize a dictionary to store JSD values for each column
     jsd_dict = syndat.metrics.jensen_shannon_distance(real, synthetic, n_unique_threshold=n_unique_threshold)
     jsd_aggregated = np.mean(list(jsd_dict.values()))
-    return float(int((1 - jsd_aggregated) * 100))
+    return float(round((1 - jsd_aggregated) * 100))
 
 
 def correlation(real: pd.DataFrame, synthetic: pd.DataFrame,
