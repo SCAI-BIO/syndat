@@ -112,6 +112,22 @@ class TestPlotFunctions(unittest.TestCase):
         self.assertIn("synthetic_corr.png", output_files)
 
     @patch("matplotlib.pyplot.show")
+    def test_plot_numerical_feature_places_table_below_violin_plots(self, mock_show):
+        plot_numerical_feature("num_feature", self.real, self.synthetic)
+        figure = plt.gcf()
+        self.addCleanup(plt.close, figure)
+        figure.canvas.draw()
+        real_ax, synthetic_ax, table_ax = figure.axes
+        [table] = table_ax.tables
+        table_bounds = table.get_window_extent(figure.canvas.get_renderer())
+        table_axes_bounds = table_ax.get_window_extent()
+
+        self.assertEqual(real_ax.get_xlim(), synthetic_ax.get_xlim())
+        self.assertGreaterEqual(table_bounds.y0, table_axes_bounds.y0 - 1)
+        self.assertLessEqual(table_bounds.y1, table_axes_bounds.y1 + 1)
+        self.assertLess(table_bounds.y1, real_ax.get_window_extent().y0)
+
+    @patch("matplotlib.pyplot.show")
     def test_plot_categorical_feature_runs(self, mock_show):
         try:
             plot_categorical_feature("cat_feature", self.real, self.synthetic)
