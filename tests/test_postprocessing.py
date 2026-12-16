@@ -28,6 +28,53 @@ class TestPostprocessing(unittest.TestCase):
             self.assertAlmostEqual(scaled_min, real_min, places=5)
             self.assertAlmostEqual(scaled_max, real_max, places=5)
 
+    def test_normalize_scale_leaves_text_columns_untouched(self):
+        real = pd.DataFrame({
+            "age": [30.0, 40.0],
+            "weight": [60.5, 80.0],
+            "sex": ["F", "M"],
+        })
+        synthetic = pd.DataFrame({
+            "age": [31.0, 41.0],
+            "weight": [50.0, 90.0],
+            "sex": ["F", "F"],
+        })
+
+        scaled = normalize_scale(real, synthetic)
+
+        pd.testing.assert_series_equal(scaled["sex"], synthetic["sex"])
+        self.assertAlmostEqual(scaled["age"].min(), 30.0)
+        self.assertAlmostEqual(scaled["age"].max(), 40.0)
+        self.assertAlmostEqual(scaled["weight"].min(), 60.5)
+        self.assertAlmostEqual(scaled["weight"].max(), 80.0)
+
+    def test_normalize_scale_leaves_non_float_columns_untouched(self):
+        real = pd.DataFrame({"count": [0, 100]})
+        synthetic = pd.DataFrame({"count": [1, 2]})
+
+        scaled = normalize_scale(real, synthetic)
+
+        pd.testing.assert_series_equal(scaled["count"], synthetic["count"])
+
+    def test_normalize_scale_ignores_synthetic_only_columns(self):
+        real = pd.DataFrame({"float1": [0.0, 10.0]})
+        synthetic = pd.DataFrame({"float1": [0.0, 1.0], "extra": [5.0, 5.0]})
+
+        scaled = normalize_scale(real, synthetic)
+
+        pd.testing.assert_series_equal(scaled["extra"], synthetic["extra"])
+        self.assertAlmostEqual(scaled["float1"].min(), 0.0)
+        self.assertAlmostEqual(scaled["float1"].max(), 10.0)
+
+    def test_normalize_scale_keeps_constant_columns(self):
+        real = pd.DataFrame({"float1": [10.0, 20.0]})
+
+        within = normalize_scale(real, pd.DataFrame({"float1": [15.0, 15.0]}))
+        self.assertTrue((within["float1"] == 15.0).all())
+
+        above = normalize_scale(real, pd.DataFrame({"float1": [25.0, 25.0]}))
+        self.assertTrue((above["float1"] == 20.0).all())
+
     def test_assert_minmax_clip_within_range(self):
         clipped = assert_minmax(self.real, self.synthetic, method="clip")
         for col in clipped.columns:

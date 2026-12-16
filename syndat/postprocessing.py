@@ -1,11 +1,13 @@
 import pandas as pd
 import numpy as np
+from pandas.api.types import is_float_dtype, is_numeric_dtype
 
 
 def normalize_scale(real_df: pd.DataFrame, synthetic_df: pd.DataFrame) -> pd.DataFrame:
     """
-    Scales the columns in the synthetic DataFrame to match the scale (min and max values) of the corresponding columns
-    in the real DataFrame.
+    Scales the float columns in the synthetic DataFrame to match the scale (min and max values) of the corresponding
+    columns in the real DataFrame. Columns missing from the real DataFrame, non-float columns, and columns without
+    numeric data in the real DataFrame are returned unchanged.
 
     :param real_df: The real dataset used as the scaling reference.
     :param synthetic_df: The synthetic dataset to be scaled.
@@ -16,19 +18,29 @@ def normalize_scale(real_df: pd.DataFrame, synthetic_df: pd.DataFrame) -> pd.Dat
 
     # Iterate over each column in the synthetic dataframe
     for column in synthetic_df.columns:
-        # Check if the column is of floating-point type in both real and synthetic data
-        if np.issubdtype(synthetic_df[column].dtype, np.floating):
-            # Find the min and max values in the real data for this column
-            real_min = real_df[column].min()
-            real_max = real_df[column].max()
+        # Skip columns the real data cannot scale against
+        if column not in real_df.columns:
+            continue
+        if not (is_float_dtype(synthetic_df[column]) and is_numeric_dtype(real_df[column])):
+            continue
 
-            # Find the min and max values in the synthetic data for this column
-            synthetic_min = synthetic_df[column].min()
-            synthetic_max = synthetic_df[column].max()
+        real_min = real_df[column].min()
+        real_max = real_df[column].max()
+        synthetic_min = synthetic_df[column].min()
+        synthetic_max = synthetic_df[column].max()
 
-            # Scale the synthetic data to match the min/max of the real data
-            scaled_synthetic_df[column] = ((synthetic_df[column] - synthetic_min) / (synthetic_max - synthetic_min)) * (
-                        real_max - real_min) + real_min
+        # Nothing to scale against if either side has no values
+        if pd.isna(real_min) or pd.isna(real_max) or pd.isna(synthetic_min) or pd.isna(synthetic_max):
+            continue
+
+        if synthetic_min == synthetic_max:
+            # A constant column has no range to rescale, so only move its value into the real range if needed
+            scaled_synthetic_df[column] = synthetic_df[column].clip(lower=real_min, upper=real_max)
+            continue
+
+        # Scale the synthetic data to match the min/max of the real data
+        scaled_synthetic_df[column] = ((synthetic_df[column] - synthetic_min) / (synthetic_max - synthetic_min)) * (
+                    real_max - real_min) + real_min
 
     return scaled_synthetic_df
 
