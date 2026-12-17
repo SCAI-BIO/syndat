@@ -370,44 +370,33 @@ def plot_numerical_feature(
         }
     )
 
-    plt.figure(figsize=(14, 8))
+    figure = plt.figure(figsize=(14, 5), layout="constrained")
+    grid = figure.add_gridspec(2, 2, height_ratios=(3, 1))
 
-    # Compute the combined range for x-axis limits across both datasets
+    # Use the same horizontal scale for both datasets.
     min_value = min(real_data[feature].min(), synthetic_data[feature].min())
     max_value = max(real_data[feature].max(), synthetic_data[feature].max())
 
-    # Plot for the real dataset
-    plt.subplot(2, 2, 1)
-    sns.violinplot(x=real_data[feature], color="blue")
-    plt.xlabel(feature)
-    plt.ylabel("Density")
-    plt.title(f"Real Data - {feature}")
-    plt.xlim(min_value, max_value)
+    for column, data, color, label in (
+        (0, real_data, "blue", "Real Data"),
+        (1, synthetic_data, "orange", "Synthetic Data"),
+    ):
+        ax = figure.add_subplot(grid[0, column])
+        sns.violinplot(x=data[feature], color=color, ax=ax)
+        ax.set(xlabel=feature, ylabel="Density", title=f"{label} - {feature}")
+        ax.set_xlim(min_value, max_value)
 
-    # Plot for the synthetic dataset
-    plt.subplot(2, 2, 2)
-    sns.violinplot(x=synthetic_data[feature], color="orange")
-    plt.xlabel(feature)
-    plt.ylabel("Density")
-    plt.title(f"Synthetic Data - {feature}")
-    plt.xlim(min_value, max_value)
-
-    # Display summary statistics table
-    plt.subplot(2, 1, 2)
-    plt.axis("off")
-    summary_stat_table = plt.table(
+    table_ax = figure.add_subplot(grid[1, :])
+    table_ax.set_axis_off()
+    summary_stat_table = table_ax.table(
         cellText=stats_df.values,
         colLabels=stats_df.columns,
-        rowLabels=stats_df["Statistic"],
         cellLoc="center",
-        loc="center",
-        bbox=[0.0, -0.5, 1.0, 0.4],
+        bbox=(0, 0, 1, 1),
     )
     summary_stat_table.auto_set_font_size(False)
     summary_stat_table.set_fontsize(10)
-    summary_stat_table.scale(1.2, 1.2)  # Adjust the size of the table
 
-    plt.tight_layout()
     plt.show()
 
 
